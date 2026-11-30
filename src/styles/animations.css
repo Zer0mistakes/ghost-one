@@ -1,0 +1,257 @@
+/* @property for 1-to-1 circular iris reveal on mega-dialogs */
+@property --iris-hole {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+/* Exact ghost.one keyframes */
+@keyframes revealFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes revealFadeDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-32px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes maskSlideUp {
+  0% {
+    transform: translateY(105%);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes irisOpen {
+  0% {
+    --iris-hole: 0%;
+    opacity: 0.4;
+  }
+  100% {
+    --iris-hole: 155%;
+    opacity: 1;
+  }
+}
+
+@keyframes modalPopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.94) translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes sideRaysPulse {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes figureFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) scale(1.03);
+    filter: blur(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes orbitSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitSpinReverse {
+  0% {
+    transform: rotate(360deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes radarRingPulse {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.22);
+    opacity: 0.12;
+  }
+  100% {
+    transform: scale(1.28);
+    opacity: 0;
+  }
+}
+
+@keyframes drawChartLine {
+  0% {
+    stroke-dashoffset: 620;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes softNodePulse {
+  0%,
+  100% {
+    box-shadow: 0 0 14px #7b9affb3, 0 0 32px #7b9aff73;
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 20px #98a6ff, 0 0 44px #98a6ff99;
+    transform: scale(1.12);
+  }
+}
+
+/* MaskText primitive */
+.ghost-mask-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.04em;
+}
+
+.ghost-mask-inner {
+  display: block;
+  transform: translateY(105%);
+  will-change: transform;
+}
+
+.ghost-mask-line[data-visible='true'] .ghost-mask-inner {
+  animation: maskSlideUp var(--mask-duration, 600ms) var(--reveal-ease)
+    calc(var(--mask-delay, 50ms) + var(--i, 0) * var(--mask-stagger, 75ms)) forwards;
+}
+
+/* Reveal primitive */
+.ghost-reveal {
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+.ghost-reveal[data-reveal='fade-up'] {
+  transform: translateY(32px);
+}
+
+.ghost-reveal[data-reveal='fade-down'] {
+  transform: translateY(-32px);
+}
+
+.ghost-reveal[data-reveal='scale-in'] {
+  transform: scale(0.95);
+}
+
+.ghost-reveal[data-visible='true'][data-reveal='fade-up'] {
+  animation: revealFadeUp var(--reveal-duration, 700ms) var(--reveal-ease) var(--reveal-delay, 0ms) forwards;
+}
+
+.ghost-reveal[data-visible='true'][data-reveal='fade-down'] {
+  animation: revealFadeDown var(--reveal-duration, 700ms) var(--reveal-ease) var(--reveal-delay, 0ms) forwards;
+}
+
+.ghost-reveal[data-visible='true'][data-reveal='scale-in'] {
+  transition: opacity var(--reveal-duration, 700ms) var(--reveal-ease) var(--reveal-delay, 0ms),
+    transform var(--reveal-duration, 700ms) var(--reveal-ease) var(--reveal-delay, 0ms);
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Iris Reveal Overlay (used on Bonuses & Products mega-dialogs) */
+.iris-overlay {
+  clip-path: circle(var(--iris-hole) at 95% 4%);
+  animation: irisOpen 0.95s var(--iris-ease) forwards;
+}
+
+.modal-glass-pop {
+  animation: modalPopIn 0.38s var(--reveal-ease) forwards;
+}
+
+/* Hero Side Rays & Grid Backdrop */
+.hero-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(152, 166, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(152, 166, 255, 0.045) 1px, transparent 1px);
+  background-size: 96px 96px;
+  mask-image: radial-gradient(ellipse 75% 75% at 50% 45%, black 35%, transparent 100%);
+}
+
+.hero-side-rays {
+  background:
+    radial-gradient(ellipse 48% 58% at 50% 56%, rgba(124, 140, 255, 0.26) 0%, rgba(92, 108, 224, 0.08) 45%, transparent 72%),
+    radial-gradient(ellipse 35% 75% at 10% 35%, rgba(152, 166, 255, 0.14) 0%, transparent 65%),
+    radial-gradient(ellipse 35% 75% at 90% 35%, rgba(152, 166, 255, 0.14) 0%, transparent 65%);
+  animation: sideRaysPulse 8s ease-in-out infinite;
+}
+
+/* Smooth accordion body */
+.accordion-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.34s var(--hover-ease), opacity 0.25s ease;
+  opacity: 0;
+}
+
+.accordion-content[data-open='true'] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.accordion-inner {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ghost-mask-inner,
+  .ghost-reveal,
+  .iris-overlay,
+  .modal-glass-pop,
+  .hero-side-rays {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+}
