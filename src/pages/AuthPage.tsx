@@ -3,6 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, Mail, Lock, User, Send, ShieldCheck } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useStore } from '../context/StoreContext';
+import { assetUrl } from '../utils/assetUrl';
 
 interface AuthPageProps {
   initialMode?: 'login' | 'register';
@@ -70,7 +71,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({ initialMode = 'login' }) => 
             }}
           >
             <img
-              src="/images/hero-ghost.png"
+              src={assetUrl('images/hero-ghost.png')}
               alt="Ghost Security"
               style={{
                 position: 'absolute',

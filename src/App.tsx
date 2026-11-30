@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 import { MessageCircle } from 'lucide-react';
 import { StoreProvider } from './context/StoreContext';
@@ -99,10 +99,10 @@ function AppLayout() {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <HashRouter>
       <StoreProvider>
         <AppLayout />
       </StoreProvider>
-    </BrowserRouter>
+    </HashRouter>
   );
 }

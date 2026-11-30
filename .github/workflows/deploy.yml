@@ -30,17 +30,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build with subpath base without modifying source code
+      - name: Build
         run: |
-          npx vite build --base=/ghost-one/
-          sed -i 's|"/images/|"/ghost-one/images/|g' dist/assets/*.js
-          python3 -c '
-          from pathlib import Path
-          p = Path("dist/index.html")
-          html = p.read_text()
-          shim = "<script>if(location.pathname.startsWith(\"/ghost-one\"))history.replaceState(null,\"\",(location.pathname.slice(10)||\"/\")+location.search+location.hash);</script>"
-          p.write_text(html.replace("<head>", "<head>" + shim, 1))
-          '
+          npm run build
           cp dist/index.html dist/404.html
 
       - name: Setup Pages

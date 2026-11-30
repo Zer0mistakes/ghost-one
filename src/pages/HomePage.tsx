@@ -17,6 +17,7 @@ import { GameIcon } from '../components/GameIcon';
 import { BenefitsGrid } from '../components/BenefitsGrid';
 import { GhostLogo } from '../components/GhostLogo';
 import { GAME_CATEGORIES, PRODUCTS, getMinPrice } from '../data/products';
+import { assetUrl } from '../utils/assetUrl';
 import './HomePage.css';
 
 interface HomePageProps {
@@ -75,7 +76,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenSupport }) => {
 
         {/* Cosmic Hooded Phantom Figure (z-index 3, occluding text gap!) */}
         <img
-          src="/images/hero-ghost.png"
+          src={assetUrl('images/hero-ghost.png')}
           alt="Ghost Phantom"
           className="hero-figure"
           style={{
@@ -113,7 +114,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenSupport }) => {
               НЕМНОГО
             </span>
             <div className="about-pill-image">
-              <img src="/images/about-pill.png" alt="Ghost" />
+              <img src={assetUrl('images/about-pill.png')} alt="Ghost" />
             </div>
             <span className="font-display" style={{ fontSize: 'clamp(44px, 7vw, 108px)' }}>
               О НАС
@@ -260,7 +261,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenSupport }) => {
                     <GhostLogo size={64} />
                   </div>
                   <img
-                    src="/images/char-tactical.png"
+                    src={assetUrl('images/char-tactical.png')}
                     alt={product.title}
                     style={{ filter: getCharFilter(product.characterVariant) }}
                   />

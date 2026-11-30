@@ -1,34 +1,90 @@
-import React, { useMemo, useState } from 'react';
-import { Sparkles, Plus, Trophy } from 'lucide-react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Sparkles, Plus, Trophy, Coins, Ticket, KeyRound } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { ProfileShell } from '../components/ProfileShell';
 import { ROULETTE_CASES, type RouletteDrop } from '../data/loyalty';
 import { useStore } from '../context/StoreContext';
 
-const RARITY_COLORS: Record<RouletteDrop['rarity'], { border: string; bg: string; text: string }> = {
-  common: { border: 'rgba(144, 151, 191, 0.35)', bg: 'rgba(144, 151, 191, 0.1)', text: '#c4ceff' },
-  rare: { border: 'rgba(100, 142, 221, 0.55)', bg: 'rgba(100, 142, 221, 0.16)', text: '#8bb8ff' },
-  epic: { border: 'rgba(171, 143, 255, 0.65)', bg: 'rgba(171, 143, 255, 0.2)', text: '#d5c0ff' },
-  legendary: { border: 'rgba(143, 255, 182, 0.7)', bg: 'rgba(143, 255, 182, 0.18)', text: '#8fffb6' },
+const RARITY_STYLES: Record<
+  RouletteDrop['rarity'],
+  { border: string; bg: string; text: string; bar: string; glow: string }
+> = {
+  common: {
+    border: 'rgba(144, 151, 191, 0.35)',
+    bg: 'linear-gradient(180deg, rgba(144, 151, 191, 0.14) 0%, rgba(10, 13, 22, 0.92) 100%)',
+    text: 'var(--color-muted)',
+    bar: '#9097bf',
+    glow: 'none',
+  },
+  rare: {
+    border: 'rgba(100, 142, 221, 0.6)',
+    bg: 'linear-gradient(180deg, rgba(100, 142, 221, 0.22) 0%, rgba(10, 13, 22, 0.92) 100%)',
+    text: 'var(--color-info)',
+    bar: '#648edd',
+    glow: '0 8px 24px rgba(100, 142, 221, 0.22)',
+  },
+  epic: {
+    border: 'rgba(171, 143, 255, 0.72)',
+    bg: 'linear-gradient(180deg, rgba(171, 143, 255, 0.28) 0%, rgba(12, 14, 26, 0.94) 100%)',
+    text: 'var(--color-promo)',
+    bar: '#ab8fff',
+    glow: '0 8px 26px rgba(171, 143, 255, 0.28)',
+  },
+  legendary: {
+    border: 'rgba(143, 255, 182, 0.8)',
+    bg: 'linear-gradient(180deg, rgba(143, 255, 182, 0.24) 0%, rgba(10, 16, 20, 0.95) 100%)',
+    text: 'var(--color-success)',
+    bar: '#8fffb6',
+    glow: '0 10px 30px rgba(143, 255, 182, 0.28)',
+  },
 };
 
-const TILE_WIDTH = 164;
-const TILE_GAP = 10;
-const WIN_INDEX = 46;
+const TILE_WIDTH = 168;
+const TILE_GAP = 12;
+const PITCH = TILE_WIDTH + TILE_GAP;
+const IDLE_OFFSET = 4 * PITCH; // 720px: 4 full tiles to the left of center needle
+const WIN_INDEX = 48;
+const TOTAL_TILES = 64;
+const SPIN_DURATION_MS = 2450;
+
+function DropTypeIcon({ type, color }: { type: RouletteDrop['type']; color: string }) {
+  switch (type) {
+    case 'balance':
+      return <Coins size={22} color={color} />;
+    case 'souls':
+      return <Sparkles size={22} color={color} />;
+    case 'promo':
+      return <Ticket size={22} color={color} />;
+    case 'key':
+      return <KeyRound size={22} color={color} />;
+  }
+}
 
 export const RoulettePage: React.FC = () => {
   const { souls, rouletteHistory, spinRoulette, addDemoSouls } = useStore();
   const [selectedCaseId, setSelectedCaseId] = useState(ROULETTE_CASES[0].id);
   const [spinning, setSpinning] = useState(false);
-  const [offsetPx, setOffsetPx] = useState(580);
+  const [offsetPx, setOffsetPx] = useState(IDLE_OFFSET);
   const [reelItems, setReelItems] = useState<RouletteDrop[]>([]);
   const [wonDrop, setWonDrop] = useState<RouletteDrop | null>(null);
+
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const timersRef = useRef<number[]>([]);
+
+  const clearTimers = () => {
+    timersRef.current.forEach((id) => window.clearTimeout(id));
+    timersRef.current = [];
+  };
+
+  useEffect(() => {
+    return () => clearTimers();
+  }, []);
 
   const activeCase = ROULETTE_CASES.find((c) => c.id === selectedCaseId) || ROULETTE_CASES[0];
 
   const defaultReel = useMemo(() => {
     const arr: RouletteDrop[] = [];
-    for (let i = 0; i < 58; i++) {
+    for (let i = 0; i < TOTAL_TILES; i++) {
       arr.push(activeCase.drops[i % activeCase.drops.length]);
     }
     return arr;
@@ -44,9 +100,10 @@ export const RoulettePage: React.FC = () => {
       return;
     }
 
+    clearTimers();
     const winDrop = result.drop;
     const generated: RouletteDrop[] = [];
-    for (let i = 0; i < 60; i++) {
+    for (let i = 0; i < TOTAL_TILES; i++) {
       if (i === WIN_INDEX) {
         generated.push(winDrop);
       } else {
@@ -54,24 +111,30 @@ export const RoulettePage: React.FC = () => {
       }
     }
 
+    // Phase 1: Snap cleanly back to IDLE_OFFSET with transition disabled
     setWonDrop(null);
+    setSpinning(false);
     setReelItems(generated);
-    setOffsetPx(580);
-    setSpinning(true);
+    setOffsetPx(IDLE_OFFSET);
 
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        const jitter = Math.floor((Math.random() - 0.5) * 70);
-        const target = WIN_INDEX * (TILE_WIDTH + TILE_GAP) + TILE_WIDTH / 2 + jitter;
-        setOffsetPx(target);
-      });
-    });
+    // Phase 2: Force layout commit, then animate smoothly to WIN_INDEX
+    const startTimer = window.setTimeout(() => {
+      if (trackRef.current) {
+        void trackRef.current.offsetWidth;
+      }
+      const jitter = Math.floor((Math.random() - 0.5) * 64);
+      const target = WIN_INDEX * PITCH + TILE_WIDTH / 2 + jitter;
+      setSpinning(true);
+      setOffsetPx(target);
+    }, 35);
 
-    setTimeout(() => {
+    const endTimer = window.setTimeout(() => {
       setSpinning(false);
       setWonDrop(winDrop);
       toast.success(`Дроп: ${winDrop.label}!`);
-    }, 4800);
+    }, SPIN_DURATION_MS + 100);
+
+    timersRef.current.push(startTimer, endTimer);
   };
 
   return (
@@ -89,16 +152,17 @@ export const RoulettePage: React.FC = () => {
               type="button"
               disabled={spinning}
               onClick={() => {
+                clearTimers();
                 setSelectedCaseId(c.id);
                 setReelItems([]);
-                setOffsetPx(580);
+                setOffsetPx(IDLE_OFFSET);
                 setWonDrop(null);
               }}
               className="ghost-card"
               style={{
                 padding: 22,
                 textAlign: 'left',
-                borderColor: active ? c.accent : 'rgba(152,166,255,0.16)',
+                borderColor: active ? c.accent : 'var(--border-subtle)',
                 boxShadow: active ? `0 14px 36px ${c.accent}33` : undefined,
               }}
             >
@@ -137,17 +201,47 @@ export const RoulettePage: React.FC = () => {
           overflow: 'hidden',
         }}
       >
-        {/* Center Needle */}
+        {/* Top & Bottom Diamond Markers */}
+        <div
+          style={{
+            position: 'absolute',
+            top: 8,
+            left: '50%',
+            width: 12,
+            height: 12,
+            transform: 'translateX(-50%) rotate(45deg)',
+            background: '#ffffff',
+            boxShadow: '0 0 14px var(--color-accent)',
+            zIndex: 11,
+            pointerEvents: 'none',
+          }}
+        />
+        <div
+          style={{
+            position: 'absolute',
+            bottom: 8,
+            left: '50%',
+            width: 12,
+            height: 12,
+            transform: 'translateX(-50%) rotate(45deg)',
+            background: '#ffffff',
+            boxShadow: '0 0 14px var(--color-accent)',
+            zIndex: 11,
+            pointerEvents: 'none',
+          }}
+        />
+
+        {/* Center Laser Needle */}
         <div
           style={{
             position: 'absolute',
             top: 0,
             bottom: 0,
             left: '50%',
-            width: 3,
+            width: 2,
             transform: 'translateX(-50%)',
-            background: 'linear-gradient(180deg, #ffffff, #98a6ff, #ffffff)',
-            boxShadow: '0 0 18px #98a6ff',
+            background: 'linear-gradient(180deg, #ffffff, var(--color-accent), #ffffff)',
+            boxShadow: '0 0 18px var(--color-accent)',
             zIndex: 10,
             pointerEvents: 'none',
           }}
@@ -158,7 +252,7 @@ export const RoulettePage: React.FC = () => {
           style={{
             position: 'absolute',
             inset: 0,
-            background: 'linear-gradient(90deg, #06080b 0%, transparent 16%, transparent 84%, #06080b 100%)',
+            background: 'linear-gradient(90deg, var(--bg-void) 0%, transparent 18%, transparent 82%, var(--bg-void) 100%)',
             zIndex: 9,
             pointerEvents: 'none',
           }}
@@ -166,35 +260,55 @@ export const RoulettePage: React.FC = () => {
 
         {/* Track */}
         <div
+          ref={trackRef}
           style={{
             display: 'flex',
             gap: TILE_GAP,
             paddingLeft: '50%',
-            transform: `translateX(-${offsetPx}px)`,
-            transition: spinning ? 'transform 4.7s cubic-bezier(0.12, 0.85, 0.18, 1)' : 'none',
+            willChange: 'transform',
+            transform: `translate3d(-${offsetPx}px, 0, 0)`,
+            transition: spinning
+              ? `transform ${SPIN_DURATION_MS}ms cubic-bezier(0.08, 0.88, 0.14, 1)`
+              : 'none',
           }}
         >
           {displayedReel.map((drop, idx) => {
-            const rc = RARITY_COLORS[drop.rarity];
+            const rs = RARITY_STYLES[drop.rarity];
             return (
               <div
                 key={`${drop.id}-${idx}`}
                 style={{
                   width: TILE_WIDTH,
-                  height: 124,
+                  height: 132,
                   flexShrink: 0,
                   borderRadius: 16,
-                  background: rc.bg,
-                  border: `1px solid ${rc.border}`,
-                  padding: 14,
+                  background: rs.bg,
+                  border: `1px solid ${rs.border}`,
+                  boxShadow: rs.glow,
+                  padding: '12px 14px',
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'space-between',
+                  position: 'relative',
+                  overflow: 'hidden',
                 }}
               >
-                <span style={{ fontSize: 10, textTransform: 'uppercase', fontWeight: 800, color: rc.text }}>
-                  {drop.rarity}
-                </span>
+                <div
+                  style={{
+                    position: 'absolute',
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    height: 3,
+                    background: rs.bar,
+                  }}
+                />
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <span style={{ fontSize: 10, textTransform: 'uppercase', fontWeight: 800, color: rs.text }}>
+                    {drop.rarity}
+                  </span>
+                  <DropTypeIcon type={drop.type} color={rs.bar} />
+                </div>
                 <strong style={{ fontSize: 14, lineHeight: 1.3 }}>{drop.label}</strong>
               </div>
             );
@@ -252,7 +366,7 @@ export const RoulettePage: React.FC = () => {
             gap: 14,
           }}
         >
-          <Trophy size={28} color="#8fffb6" />
+          <Trophy size={28} color="var(--color-success)" />
           <div>
             <div style={{ fontSize: 12, color: 'var(--color-success)', fontWeight: 700 }}>ВЫПАЛ ДРОП!</div>
             <div style={{ fontSize: 20, fontWeight: 800 }}>{wonDrop.label}</div>
@@ -268,22 +382,26 @@ export const RoulettePage: React.FC = () => {
           </h3>
           <div style={{ display: 'grid', gap: 8 }}>
             {activeCase.drops.map((d) => {
-              const rc = RARITY_COLORS[d.rarity];
+              const rs = RARITY_STYLES[d.rarity];
               return (
                 <div
                   key={d.id}
                   style={{
                     padding: '10px 14px',
                     borderRadius: 12,
-                    background: rc.bg,
-                    border: `1px solid ${rc.border}`,
+                    background: rs.bg,
+                    border: `1px solid ${rs.border}`,
                     display: 'flex',
                     justifyContent: 'space-between',
+                    alignItems: 'center',
                     fontSize: 13,
                   }}
                 >
-                  <strong>{d.label}</strong>
-                  <span style={{ color: rc.text, textTransform: 'uppercase', fontSize: 11, fontWeight: 800 }}>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+                    <DropTypeIcon type={d.type} color={rs.bar} />
+                    <strong>{d.label}</strong>
+                  </span>
+                  <span style={{ color: rs.text, textTransform: 'uppercase', fontSize: 11, fontWeight: 800 }}>
                     {d.rarity}
                   </span>
                 </div>

@@ -20,6 +20,7 @@ import { PROMO_CODES } from '../data/loyalty';
 import { useStore, type OrderRecord } from '../context/StoreContext';
 import { Reveal } from '../components/Reveal';
 import { MaskText } from '../components/MaskText';
+import { assetUrl } from '../utils/assetUrl';
 
 const SLIDE_LABELS = [
   { title: 'Aimbot & Silent Target Lock', tag: 'STREAM-PROOF ESP' },
@@ -196,7 +197,7 @@ export const ProductPage: React.FC = () => {
                 justifyContent: 'center',
               }}
             >
-              <img src="/images/char-tactical.png" alt="" style={{ height: '100%', objectFit: 'cover' }} />
+              <img src={assetUrl('images/char-tactical.png')} alt="" style={{ height: '100%', objectFit: 'cover' }} />
             </div>
 
             <div
@@ -213,7 +214,7 @@ export const ProductPage: React.FC = () => {
               }}
             >
               <img
-                src="/images/char-tactical.png"
+                src={assetUrl('images/char-tactical.png')}
                 alt={SLIDE_LABELS[slideIdx].title}
                 style={{
                   height: '92%',
@@ -353,7 +354,7 @@ export const ProductPage: React.FC = () => {
                 justifyContent: 'center',
               }}
             >
-              <img src="/images/about-pill.png" alt="" style={{ height: '100%', objectFit: 'cover' }} />
+              <img src={assetUrl('images/about-pill.png')} alt="" style={{ height: '100%', objectFit: 'cover' }} />
             </div>
           </div>
         </section>
