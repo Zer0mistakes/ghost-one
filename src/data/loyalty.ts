@@ -228,7 +228,7 @@ export const ROULETTE_CASES: RouletteCase[] = [
     name: 'Кейс Владыки',
     subtitle: 'Элитные дропы: недельные ключи и джекпоты до 3 000 ₽',
     costSouls: 900,
-    accent: '#8fffb6',
+    accent: '#ffb84d',
     drops: [
       { id: 'l1', label: '450 ₽ на баланс', rarity: 'common', type: 'balance', value: 450, weight: 30 },
       { id: 'l2', label: '700 Душ', rarity: 'common', type: 'souls', value: 700, weight: 22 },

@@ -31,11 +31,11 @@ const RARITY_STYLES: Record<
     glow: '0 8px 26px rgba(171, 143, 255, 0.28)',
   },
   legendary: {
-    border: 'rgba(143, 255, 182, 0.8)',
-    bg: 'linear-gradient(180deg, rgba(143, 255, 182, 0.24) 0%, rgba(10, 16, 20, 0.95) 100%)',
-    text: 'var(--color-success)',
-    bar: '#8fffb6',
-    glow: '0 10px 30px rgba(143, 255, 182, 0.28)',
+    border: 'rgba(255, 184, 77, 0.82)',
+    bg: 'linear-gradient(180deg, rgba(255, 184, 77, 0.26) 0%, rgba(22, 16, 8, 0.95) 100%)',
+    text: '#ffd27d',
+    bar: '#ffb84d',
+    glow: '0 10px 30px rgba(255, 184, 77, 0.28)',
   },
 };
 
