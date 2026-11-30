@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { X, Ticket } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
+import { useT } from '../utils/i18n';
 
 interface PromoModalProps {
   open: boolean;
@@ -9,6 +10,7 @@ interface PromoModalProps {
 
 export const PromoModal: React.FC<PromoModalProps> = ({ open, onClose }) => {
   const { activatePromo } = useStore();
+  const t = useT();
   const [code, setCode] = useState('');
   const [feedback, setFeedback] = useState<{ ok: boolean; text: string } | null>(null);
 
@@ -63,17 +65,20 @@ export const PromoModal: React.FC<PromoModalProps> = ({ open, onClose }) => {
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
           <Ticket size={22} color="#ab8fff" />
-          <h3 style={{ margin: 0, fontSize: 22, fontWeight: 800 }}>Активировать промокод</h3>
+          <h3 style={{ margin: 0, fontSize: 22, fontWeight: 800 }}>{t('Активировать промокод', 'Redeem promo code')}</h3>
         </div>
         <p style={{ color: 'var(--color-muted)', fontSize: 14, lineHeight: 1.5, margin: '0 0 18px' }}>
-          Введите промокод для начисления баланса, Душ или активации скидки на следующий заказ.
+          {t(
+            'Введите промокод для начисления баланса, Душ или активации скидки на следующий заказ.',
+            'Enter a promo code to claim balance, Souls, or a discount on your next order.'
+          )}
         </p>
 
         <form onSubmit={handleSubmit}>
           <input
             value={code}
             onChange={(e) => setCode(e.target.value)}
-            placeholder="Например: WELCOME"
+            placeholder={t('Например: WELCOME', 'Example: WELCOME')}
             style={{
               width: '100%',
               padding: '14px 16px',
@@ -126,10 +131,10 @@ export const PromoModal: React.FC<PromoModalProps> = ({ open, onClose }) => {
 
           <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10, marginTop: 22 }}>
             <button type="button" onClick={onClose} className="pill-btn-ghost">
-              Отмена
+              {t('Отмена', 'Cancel')}
             </button>
             <button type="submit" className="pill-btn-primary" style={{ padding: '11px 24px' }}>
-              Активировать
+              {t('Активировать', 'Redeem')}
             </button>
           </div>
         </form>

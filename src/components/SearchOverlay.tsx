@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Search, X, ArrowRight, BookOpen } from 'lucide-react';
 import { PRODUCTS, getMinPrice } from '../data/products';
 import { INSTRUCTIONS } from '../data/loyalty';
+import { useT } from '../utils/i18n';
 
 interface SearchOverlayProps {
   open: boolean;
@@ -10,6 +11,7 @@ interface SearchOverlayProps {
 }
 
 export const SearchOverlay: React.FC<SearchOverlayProps> = ({ open, onClose }) => {
+  const t = useT();
   const [query, setQuery] = useState('');
 
   useEffect(() => {
@@ -73,7 +75,7 @@ export const SearchOverlay: React.FC<SearchOverlayProps> = ({ open, onClose }) =
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Поиск читов и инструкций..."
+            placeholder={t('Поиск читов и инструкций...', 'Search cheats and guides...')}
             style={{
               flex: 1,
               background: 'transparent',
@@ -114,7 +116,7 @@ export const SearchOverlay: React.FC<SearchOverlayProps> = ({ open, onClose }) =
           {matchedProducts.length > 0 && (
             <div className="ghost-card" style={{ padding: 20 }}>
               <div style={{ fontSize: 12, color: 'var(--color-muted)', marginBottom: 12, textTransform: 'uppercase' }}>
-                Продукты ({matchedProducts.length})
+                {t('Продукты', 'Products')} ({matchedProducts.length})
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 10 }}>
                 {matchedProducts.map((p) => (
@@ -136,7 +138,7 @@ export const SearchOverlay: React.FC<SearchOverlayProps> = ({ open, onClose }) =
                     <div>
                       <div style={{ fontWeight: 700, fontSize: 14 }}>{p.title}</div>
                       <div style={{ fontSize: 12, color: 'var(--color-muted)' }}>
-                        {p.gameName} · от {getMinPrice(p)} ₽
+                        {p.gameName} · {t('от', 'from')} {getMinPrice(p)} ₽
                       </div>
                     </div>
                     <ArrowRight size={15} color="#98a6ff" />

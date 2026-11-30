@@ -17,10 +17,12 @@ import {
 import toast from 'react-hot-toast';
 import { getProductBySlug } from '../data/products';
 import { PROMO_CODES } from '../data/loyalty';
+import { PRODUCT_EN, PLAN_LABEL_EN } from '../data/translations';
 import { useStore, type OrderRecord } from '../context/StoreContext';
 import { Reveal } from '../components/Reveal';
 import { MaskText } from '../components/MaskText';
 import { assetUrl } from '../utils/assetUrl';
+import { useT } from '../utils/i18n';
 
 const SLIDE_LABELS = [
   { title: 'Aimbot & Silent Target Lock', tag: 'STREAM-PROOF ESP' },
@@ -40,6 +42,8 @@ export const ProductPage: React.FC = () => {
     activatePromo,
     purchaseProduct,
   } = useStore();
+  const t = useT();
+  const pEn = PRODUCT_EN[product.slug];
 
   const [slideIdx, setSlideIdx] = useState(0);
   const [playingPreview, setPlayingPreview] = useState(false);
@@ -129,7 +133,7 @@ export const ProductPage: React.FC = () => {
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 13, color: 'var(--color-muted)' }}>
-            <Link to="/" style={{ color: '#c4ceff' }}>Главная</Link>
+            <Link to="/" style={{ color: '#c4ceff' }}>{t('Главная', 'Home')}</Link>
             <span>→</span>
             <span>{product.title}</span>
           </div>
@@ -145,8 +149,8 @@ export const ProductPage: React.FC = () => {
               color: product.status === 'undetected' ? 'var(--color-success)' : 'var(--color-warning)',
             }}
           >
-            <span style={{ color: 'var(--color-muted)', fontWeight: 600 }}>Статус продукта:</span>
-            <span>★ {product.statusLabel}</span>
+            <span style={{ color: 'var(--color-muted)', fontWeight: 600 }}>{t('Статус продукта:', 'Product status:')}</span>
+            <span>★ {t(product.statusLabel, pEn?.statusLabel || product.statusLabel)}</span>
           </div>
 
           <MaskText as="h1" eager duration={650}>
@@ -156,7 +160,7 @@ export const ProductPage: React.FC = () => {
           </MaskText>
 
           <p style={{ maxWidth: 640, fontSize: 16, lineHeight: 1.55, color: 'var(--color-muted)', marginTop: 14 }}>
-            {product.fullDesc}
+            {t(product.fullDesc, pEn?.fullDesc || product.fullDesc)}
           </p>
 
           <div style={{ marginTop: 26, display: 'flex', gap: 14, flexWrap: 'wrap' }}>
@@ -165,10 +169,10 @@ export const ProductPage: React.FC = () => {
               className="pill-btn-primary"
               onClick={() => document.getElementById('plans')?.scrollIntoView({ behavior: 'smooth' })}
             >
-              Выбрать план
+              {t('Выбрать план', 'Choose plan')}
             </button>
             <Link to="/instructions" className="pill-btn-ghost">
-              Инструкция запуска
+              {t('Инструкция запуска', 'Setup guide')}
             </Link>
           </div>
         </section>
@@ -363,16 +367,20 @@ export const ProductPage: React.FC = () => {
         <section id="plans" style={{ marginTop: 96, maxWidth: 820, marginInline: 'auto' }}>
           <div style={{ textAlign: 'center', marginBottom: 36 }}>
             <MaskText as="h2" className="font-display">
-              <span style={{ fontSize: 'clamp(40px, 5vw, 68px)' }}>ВЫБРАТЬ ПЛАН</span>
+              <span style={{ fontSize: 'clamp(40px, 5vw, 68px)' }}>{t('ВЫБРАТЬ ПЛАН', 'CHOOSE A PLAN')}</span>
             </MaskText>
             <p style={{ color: 'var(--color-muted)', fontSize: 15, marginTop: 10 }}>
-              Выбери срок — активация мгновенная, обновления и поддержка 24/7 уже включены.
+              {t(
+                'Выбери срок — активация мгновенная, обновления и поддержка 24/7 уже включены.',
+                'Pick your duration — instant key delivery, updates and 24/7 support included.'
+              )}
             </p>
           </div>
 
           <div style={{ display: 'grid', gap: 16 }}>
             {product.plans.map((plan) => {
               const isSelected = plan.id === selectedPlanId;
+              const planEn = PLAN_LABEL_EN[plan.id];
               return (
                 <div
                   key={plan.id}
@@ -395,13 +403,15 @@ export const ProductPage: React.FC = () => {
                   >
                     <div>
                       <div style={{ fontSize: 12, color: 'var(--color-muted)', textTransform: 'uppercase' }}>
-                        Обычный план
+                        {t('Обычный план', 'Standard plan')}
                       </div>
                       <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, marginTop: 4 }}>
                         <span className="font-display" style={{ fontSize: 36 }}>
                           {plan.priceRub.toLocaleString('ru-RU')} ₽
                         </span>
-                        <span style={{ fontSize: 16, fontWeight: 700, color: '#c4ceff' }}>{plan.label}</span>
+                        <span style={{ fontSize: 16, fontWeight: 700, color: '#c4ceff' }}>
+                          {t(plan.label, planEn?.label || plan.label)}
+                        </span>
                       </div>
                     </div>
 
@@ -412,13 +422,13 @@ export const ProductPage: React.FC = () => {
                         style={{ padding: '10px 22px', fontSize: 14 }}
                         onClick={() => setSelectedPlanId(plan.id)}
                       >
-                        Выбрать план
+                        {t('Выбрать план', 'Select plan')}
                       </button>
                     )}
                   </div>
 
                   <p style={{ color: 'var(--color-muted)', fontSize: 14, lineHeight: 1.5, marginTop: 12 }}>
-                    {plan.description}
+                    {t(plan.description, planEn?.desc || plan.description)}
                   </p>
 
                   {isSelected && (
@@ -558,12 +568,15 @@ export const ProductPage: React.FC = () => {
                       )}
 
                       <button type="submit" className="pill-btn-primary" style={{ width: '100%', padding: '16px 24px', fontSize: 16 }}>
-                        Купить чит · {finalTotal.toLocaleString('ru-RU')} ₽
+                        {t('Купить чит', 'Buy cheat')} · {finalTotal.toLocaleString('ru-RU')} ₽
                       </button>
 
                       {!user && (
                         <div style={{ textAlign: 'center', fontSize: 12, color: 'var(--color-muted)' }}>
-                          Авторизуйтесь, чтобы получить скидки по рангу, рефералке и бонусам
+                          {t(
+                            'Авторизуйтесь, чтобы получить скидки по рангу, рефералке и бонусам',
+                            'Sign in to unlock rank, referral and bonus discounts'
+                          )}
                         </div>
                       )}
                     </form>
@@ -578,10 +591,15 @@ export const ProductPage: React.FC = () => {
         <section style={{ marginTop: 110 }}>
           <div style={{ textAlign: 'center', maxWidth: 660, marginInline: 'auto' }}>
             <MaskText as="h2" className="font-display">
-              <span style={{ fontSize: 'clamp(38px, 5vw, 68px)' }}>ВСЕ О НАШЕМ ПРОДУКТЕ</span>
+              <span style={{ fontSize: 'clamp(38px, 5vw, 68px)' }}>
+                {t('ВСЕ О НАШЕМ ПРОДУКТЕ', 'ALL ABOUT OUR PRODUCT')}
+              </span>
             </MaskText>
             <p style={{ color: 'var(--color-muted)', fontSize: 15, marginTop: 12 }}>
-              Подробно о возможностях продукта: поддерживаемые функции, гибкие настройки и системные требования для стабильной работы.
+              {t(
+                'Подробно о возможностях продукта: поддерживаемые функции, гибкие настройки и системные требования для стабильной работы.',
+                'Detailed breakdown of supported features, customization options, and system requirements.'
+              )}
             </p>
 
             <div
@@ -606,7 +624,7 @@ export const ProductPage: React.FC = () => {
                   color: aboutTab === 'features' ? '#fff' : 'var(--color-muted)',
                 }}
               >
-                Функционал
+                {t('Функционал', 'Features')}
               </button>
               <button
                 type="button"
@@ -620,7 +638,7 @@ export const ProductPage: React.FC = () => {
                   color: aboutTab === 'system' ? '#fff' : 'var(--color-muted)',
                 }}
               >
-                Системные настройки
+                {t('Системные настройки', 'System requirements')}
               </button>
             </div>
           </div>

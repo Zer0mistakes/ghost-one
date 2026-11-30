@@ -205,6 +205,10 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   useEffect(() => {
     document.documentElement.lang = state.lang;
+    document.title =
+      state.lang === 'en'
+        ? 'Ghost — Private Game Cheats | Buy a Premium Cheat | Ghost'
+        : 'Ghost — приватные читы для игр | Купить премиум чит | Ghost';
   }, [state.lang]);
 
   const { current: currentRank, next: nextRank, progressPercent: rankProgress } = useMemo(

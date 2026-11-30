@@ -3,8 +3,10 @@ import { Link } from 'react-router-dom';
 import { Search, BookOpen, ChevronDown } from 'lucide-react';
 import { INSTRUCTIONS } from '../data/loyalty';
 import { MaskText } from '../components/MaskText';
+import { useT } from '../utils/i18n';
 
 export const InstructionsPage: React.FC = () => {
+  const t = useT();
   const [query, setQuery] = useState('');
   const [openSlug, setOpenSlug] = useState<string>(INSTRUCTIONS[0].slug);
 
@@ -19,18 +21,21 @@ export const InstructionsPage: React.FC = () => {
     <main style={{ paddingTop: 100 }}>
       <div className="ghost-container">
         <div style={{ fontSize: 13, color: 'var(--color-muted)', display: 'flex', gap: 10 }}>
-          <Link to="/" style={{ color: '#c4ceff' }}>Главная</Link>
+          <Link to="/" style={{ color: '#c4ceff' }}>{t('Главная', 'Home')}</Link>
           <span>→</span>
-          <span>Инструкции</span>
+          <span>{t('Инструкции', 'Instructions')}</span>
         </div>
 
         <MaskText as="h1" eager>
           <span className="font-display" style={{ fontSize: 'clamp(42px, 6vw, 76px)', display: 'block', marginTop: 22 }}>
-            ИНСТРУКЦИИ ПО ЗАПУСКУ
+            {t('ИНСТРУКЦИИ ПО ЗАПУСКУ', 'SETUP INSTRUCTIONS')}
           </span>
         </MaskText>
         <p style={{ color: 'var(--color-muted)', fontSize: 15, marginTop: 10 }}>
-          Пошаговые руководства по подготовке Windows, запуску лоадера и настройке конфигов.
+          {t(
+            'Пошаговые руководства по подготовке Windows, запуску лоадера и настройке конфигов.',
+            'Step-by-step guides for preparing Windows, launching the loader, and configuring presets.'
+          )}
         </p>
 
         <div

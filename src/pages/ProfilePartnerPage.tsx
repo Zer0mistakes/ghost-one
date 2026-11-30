@@ -4,6 +4,7 @@ import { Copy, DollarSign } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { ProfileShell } from '../components/ProfileShell';
 import { useStore } from '../context/StoreContext';
+import { useT } from '../utils/i18n';
 
 const SERIES: Record<'7' | '30' | '90' | '365', number[]> = {
   '7': [18, 29, 24, 42, 38, 56, 64],
@@ -14,6 +15,7 @@ const SERIES: Record<'7' | '30' | '90' | '365', number[]> = {
 
 export const ProfilePartnerPage: React.FC = () => {
   const { partner, partnerTier, requestPartnerPayout } = useStore();
+  const t = useT();
   const [range, setRange] = useState<'7' | '30' | '90' | '365'>('30');
 
   const points = SERIES[range];
@@ -28,8 +30,11 @@ export const ProfilePartnerPage: React.FC = () => {
 
   return (
     <ProfileShell
-      title="МЕДИА-ПАРТНЁРСТВО"
-      subtitle="Живой дашборд кликов, оборота и комиссионных выплат в RUB или USD."
+      title={t('МЕДИА-ПАРТНЁРСТВО', 'MEDIA PARTNERSHIP')}
+      subtitle={t(
+        'Живой дашборд кликов, оборота и комиссионных выплат в RUB или USD.',
+        'Live dashboard for clicks, turnover, and commission payouts in RUB or USD.'
+      )}
     >
       {!partner.approved ? (
         <div className="ghost-card" style={{ padding: 36, textAlign: 'center' }}>

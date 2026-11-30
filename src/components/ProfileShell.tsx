@@ -2,6 +2,8 @@ import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { User, Sparkles, Users, BarChart3, LogOut, LogIn } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
+import { useT } from '../utils/i18n';
+import { RANK_EN } from '../data/translations';
 
 interface ProfileShellProps {
   title: string;
@@ -11,6 +13,7 @@ interface ProfileShellProps {
 
 export const ProfileShell: React.FC<ProfileShellProps> = ({ title, subtitle, children }) => {
   const { user, currentRank, balance, souls, logout, loginDemo } = useStore();
+  const t = useT();
   const location = useLocation();
 
   if (!user) {
@@ -19,20 +22,23 @@ export const ProfileShell: React.FC<ProfileShellProps> = ({ title, subtitle, chi
         <div className="ghost-container" style={{ maxWidth: 640 }}>
           <div className="ghost-card" style={{ padding: 40, textAlign: 'center' }}>
             <h1 className="font-display" style={{ fontSize: 44, margin: 0 }}>
-              ТРЕБУЕТСЯ АВТОРИЗАЦИЯ
+              {t('ТРЕБУЕТСЯ АВТОРИЗАЦИЯ', 'AUTHENTICATION REQUIRED')}
             </h1>
             <p style={{ color: 'var(--color-muted)', fontSize: 15, marginTop: 12, lineHeight: 1.55 }}>
-              Разделы личного кабинета (профиль, рулетка «Душ», реферальный баланс и партнёрский дашборд) доступны после входа в аккаунт.
+              {t(
+                'Разделы личного кабинета (профиль, рулетка «Душ», реферальный баланс и партнёрский дашборд) доступны после входа в аккаунт.',
+                'Dashboard sections (profile, Soul roulette, referral balance, and partner analytics) require signing in.'
+              )}
             </p>
             <div style={{ display: 'flex', justifyContent: 'center', gap: 12, marginTop: 24, flexWrap: 'wrap' }}>
               <Link
                 to={`/auth/login?redirect=${encodeURIComponent(location.pathname)}`}
                 className="pill-btn-primary"
               >
-                <LogIn size={16} /> Войти в аккаунт
+                <LogIn size={16} /> {t('Войти в аккаунт', 'Sign in')}
               </Link>
               <button type="button" onClick={loginDemo} className="pill-btn-secondary">
-                Войти в демо-аккаунт
+                {t('Войти в демо-аккаунт', 'Sign in with Demo account')}
               </button>
             </div>
           </div>
@@ -42,11 +48,13 @@ export const ProfileShell: React.FC<ProfileShellProps> = ({ title, subtitle, chi
   }
 
   const tabs = [
-    { path: '/profile', label: 'Кабинет и ключи', icon: User },
-    { path: '/profile/roulette', label: 'Рулетка', icon: Sparkles },
-    { path: '/profile/referral-system', label: 'Рефералы', icon: Users },
-    { path: '/profile/partner', label: 'Партнёрка', icon: BarChart3 },
+    { path: '/profile', label: t('Кабинет и ключи', 'Profile & keys'), icon: User },
+    { path: '/profile/roulette', label: t('Рулетка', 'Roulette'), icon: Sparkles },
+    { path: '/profile/referral-system', label: t('Рефералы', 'Referrals'), icon: Users },
+    { path: '/profile/partner', label: t('Партнёрка', 'Partner'), icon: BarChart3 },
   ];
+
+  const rankName = t(currentRank.name, RANK_EN[currentRank.id]?.name || currentRank.name);
 
   return (
     <main style={{ paddingTop: 98, paddingBottom: 40 }}>
@@ -66,7 +74,7 @@ export const ProfileShell: React.FC<ProfileShellProps> = ({ title, subtitle, chi
         >
           <div>
             <div style={{ fontSize: 12, color: '#98a6ff', fontWeight: 700, letterSpacing: '0.08em' }}>
-              {user.nickname} · РАНГ «{currentRank.name.toUpperCase()}» (−{currentRank.discountPercent}%)
+              {user.nickname} · {t('РАНГ', 'RANK')} «{rankName.toUpperCase()}» (−{currentRank.discountPercent}%)
             </div>
             <h1 className="font-display" style={{ fontSize: 'clamp(34px, 4.5vw, 54px)', margin: '4px 0 0' }}>
               {title}
@@ -76,15 +84,15 @@ export const ProfileShell: React.FC<ProfileShellProps> = ({ title, subtitle, chi
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
             <div style={statChipStyle}>
-              <span style={{ fontSize: 11, color: 'var(--color-muted)' }}>Баланс</span>
+              <span style={{ fontSize: 11, color: 'var(--color-muted)' }}>{t('Баланс', 'Balance')}</span>
               <strong style={{ fontSize: 18, color: '#8fffb6' }}>{balance.toLocaleString('ru-RU')} ₽</strong>
             </div>
             <div style={statChipStyle}>
-              <span style={{ fontSize: 11, color: 'var(--color-muted)' }}>Души</span>
+              <span style={{ fontSize: 11, color: 'var(--color-muted)' }}>{t('Души', 'Souls')}</span>
               <strong style={{ fontSize: 18, color: '#c4ceff' }}>{souls.toLocaleString('ru-RU')}</strong>
             </div>
             <button type="button" onClick={logout} className="pill-btn-ghost" style={{ padding: '10px 16px' }}>
-              <LogOut size={15} /> Выйти
+              <LogOut size={15} /> {t('Выйти', 'Log out')}
             </button>
           </div>
         </div>

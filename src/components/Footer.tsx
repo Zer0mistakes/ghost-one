@@ -2,12 +2,14 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Send, MessageSquare, PlaySquare, Globe } from 'lucide-react';
 import { GhostLogo } from './GhostLogo';
+import { useT } from '../utils/i18n';
 
 interface FooterProps {
   onOpenSupport: () => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({ onOpenSupport }) => {
+  const t = useT();
   return (
     <footer
       style={{
@@ -36,7 +38,10 @@ export const Footer: React.FC<FooterProps> = ({ onOpenSupport }) => {
               </span>
             </div>
             <p style={{ color: 'var(--color-muted)', fontSize: 14, lineHeight: 1.55, maxWidth: 280 }}>
-              Техническая поддержка 24/7 — отвечаем за 5–15 минут и помогаем с любым запуском.
+              {t(
+                'Техническая поддержка 24/7 — отвечаем за 5–15 минут и помогаем с любым запуском.',
+                '24/7 technical support — we reply in 5–15 minutes and help with every launch.'
+              )}
             </p>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginTop: 18 }}>
               <button
@@ -45,7 +50,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenSupport }) => {
                 className="pill-btn-primary"
                 style={{ padding: '10px 22px', fontSize: 13 }}
               >
-                Связаться
+                {t('Связаться', 'Contact us')}
               </button>
               <a href="https://t.me/GhostsHere" target="_blank" rel="noreferrer" style={iconBtnStyle} aria-label="Telegram">
                 <Send size={15} />
@@ -64,15 +69,15 @@ export const Footer: React.FC<FooterProps> = ({ onOpenSupport }) => {
 
           {/* Navigation */}
           <div>
-            <h4 style={colHeadingStyle}>Навигация</h4>
+            <h4 style={colHeadingStyle}>{t('Навигация', 'Navigation')}</h4>
             <ul style={colListStyle}>
-              <li><Link to="/" style={footerLinkStyle}>Главная</Link></li>
-              <li><Link to="/instructions" style={footerLinkStyle}>Инструкции</Link></li>
-              <li><Link to="/ranking-system" style={footerLinkStyle}>Система рангов</Link></li>
-              <li><Link to="/referral-program" style={footerLinkStyle}>Реферальная программа</Link></li>
+              <li><Link to="/" style={footerLinkStyle}>{t('Главная', 'Home')}</Link></li>
+              <li><Link to="/instructions" style={footerLinkStyle}>{t('Инструкции', 'Instructions')}</Link></li>
+              <li><Link to="/ranking-system" style={footerLinkStyle}>{t('Система рангов', 'Ranking system')}</Link></li>
+              <li><Link to="/referral-program" style={footerLinkStyle}>{t('Реферальная программа', 'Referral program')}</Link></li>
               <li>
                 <button type="button" onClick={onOpenSupport} style={footerLinkStyle}>
-                  Наши контакты
+                  {t('Наши контакты', 'Our contacts')}
                 </button>
               </li>
             </ul>
@@ -80,19 +85,19 @@ export const Footer: React.FC<FooterProps> = ({ onOpenSupport }) => {
 
           {/* Extra */}
           <div>
-            <h4 style={colHeadingStyle}>Дополнительно</h4>
+            <h4 style={colHeadingStyle}>{t('Дополнительно', 'More')}</h4>
             <ul style={colListStyle}>
-              <li><Link to="/terms" style={footerLinkStyle}>Пользовательское соглашение</Link></li>
-              <li><Link to="/privacy" style={footerLinkStyle}>Политика конфиденциальности</Link></li>
-              <li><Link to="/faq" style={footerLinkStyle}>Популярные вопросы</Link></li>
-              <li><Link to="/media-partnership" style={footerLinkStyle}>Медиа-партнёрство</Link></li>
-              <li><Link to="/giveaway" style={footerLinkStyle}>Розыгрыши</Link></li>
+              <li><Link to="/terms" style={footerLinkStyle}>{t('Пользовательское соглашение', 'Terms of Service')}</Link></li>
+              <li><Link to="/privacy" style={footerLinkStyle}>{t('Политика конфиденциальности', 'Privacy Policy')}</Link></li>
+              <li><Link to="/faq" style={footerLinkStyle}>{t('Популярные вопросы', 'FAQ')}</Link></li>
+              <li><Link to="/media-partnership" style={footerLinkStyle}>{t('Медиа-партнёрство', 'Media partnership')}</Link></li>
+              <li><Link to="/giveaway" style={footerLinkStyle}>{t('Розыгрыши', 'Giveaways')}</Link></li>
             </ul>
           </div>
 
           {/* Popular Products */}
           <div>
-            <h4 style={colHeadingStyle}>Популярные продукты</h4>
+            <h4 style={colHeadingStyle}>{t('Популярные продукты', 'Popular products')}</h4>
             <ul style={colListStyle}>
               <li><Link to="/ghost-rob-run" style={footerLinkStyle}>Rob Run FULL</Link></li>
               <li><Link to="/ghost-rob-run-esp" style={footerLinkStyle}>Rob Run ESP</Link></li>
@@ -118,7 +123,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenSupport }) => {
           }}
         >
           <span>© 2026 GHOST.ONE</span>
-          <span>Приватное игровое ПО нового поколения</span>
+          <span>{t('Приватное игровое ПО нового поколения', 'Next-generation private game software')}</span>
         </div>
       </div>
 

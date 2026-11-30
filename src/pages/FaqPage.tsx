@@ -3,8 +3,10 @@ import { Link } from 'react-router-dom';
 import { ChevronDown } from 'lucide-react';
 import { FAQ_CATEGORIES } from '../data/loyalty';
 import { MaskText } from '../components/MaskText';
+import { useT } from '../utils/i18n';
 
 export const FaqPage: React.FC = () => {
+  const t = useT();
   const [activeCatId, setActiveCatId] = useState(FAQ_CATEGORIES[0].id);
   const [openQ, setOpenQ] = useState<string>('');
 
@@ -14,18 +16,21 @@ export const FaqPage: React.FC = () => {
     <main style={{ paddingTop: 100 }}>
       <div className="ghost-container">
         <div style={{ fontSize: 13, color: 'var(--color-muted)', display: 'flex', gap: 10 }}>
-          <Link to="/" style={{ color: '#c4ceff' }}>Главная</Link>
+          <Link to="/" style={{ color: '#c4ceff' }}>{t('Главная', 'Home')}</Link>
           <span>→</span>
           <span>FAQ</span>
         </div>
 
         <MaskText as="h1" eager>
           <span className="font-display" style={{ fontSize: 'clamp(42px, 6vw, 76px)', display: 'block', marginTop: 22 }}>
-            ПОПУЛЯРНЫЕ ВОПРОСЫ
+            {t('ПОПУЛЯРНЫЕ ВОПРОСЫ', 'FREQUENTLY ASKED QUESTIONS')}
           </span>
         </MaskText>
         <p style={{ color: 'var(--color-muted)', fontSize: 15, marginTop: 10 }}>
-          9 ключевых тем: от выбора софта и оплаты до запуска, банов и накопительных рангов.
+          {t(
+            '9 ключевых тем: от выбора софта и оплаты до запуска, банов и накопительных рангов.',
+            '9 essential topics: from choosing software and payment to launching, safety, and lifetime ranks.'
+          )}
         </p>
 
         {/* 9 Pill Tabs */}

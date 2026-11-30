@@ -2,40 +2,49 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Check, Crown } from 'lucide-react';
 import { RANKS } from '../data/loyalty';
+import { RANK_EN } from '../data/translations';
 import { useStore } from '../context/StoreContext';
 import { MaskText } from '../components/MaskText';
 import { Reveal } from '../components/Reveal';
+import { useT } from '../utils/i18n';
 
 export const RankingPage: React.FC = () => {
   const { user, lifetimeSpent, currentRank, nextRank, rankProgress } = useStore();
+  const t = useT();
 
   return (
     <main style={{ paddingTop: 100 }}>
       <div className="ghost-container">
         <div style={{ fontSize: 13, color: 'var(--color-muted)', display: 'flex', gap: 10 }}>
-          <Link to="/" style={{ color: '#c4ceff' }}>Главная</Link>
+          <Link to="/" style={{ color: '#c4ceff' }}>{t('Главная', 'Home')}</Link>
           <span>→</span>
-          <span>Ранги</span>
+          <span>{t('Ранги', 'Ranks')}</span>
         </div>
 
         <div style={{ marginTop: 28 }}>
           <div style={{ fontSize: 12, color: 'var(--color-accent)', fontWeight: 700, letterSpacing: '0.1em' }}>
-            GHOST · РАНГИ
+            {t('GHOST · РАНГИ', 'GHOST · RANKS')}
           </div>
           <MaskText as="h1" eager>
             <span className="font-display" style={{ fontSize: 'clamp(44px, 6.5vw, 84px)', display: 'block', marginTop: 6 }}>
-              СИСТЕМА РАНГОВ
+              {t('СИСТЕМА РАНГОВ', 'RANKING SYSTEM')}
             </span>
           </MaskText>
           <p style={{ color: 'var(--color-muted)', fontSize: 16, marginTop: 10 }}>
-            Каждый потраченный рубль навсегда снижает твою цену. Без подписок, таймеров и мелкого шрифта.
+            {t(
+              'Каждый потраченный рубль навсегда снижает твою цену. Без подписок, таймеров и мелкого шрифта.',
+              'Every ruble spent permanently lowers your price. No subscriptions, timers, or fine print.'
+            )}
           </p>
         </div>
 
         <Reveal eager delay={120}>
           <div className="ghost-card" style={{ padding: '26px 30px', marginTop: 28 }}>
             <p style={{ margin: 0, fontSize: 15, lineHeight: 1.65, color: 'rgba(255,255,255,0.88)' }}>
-              У Ghost не бывает денег, потраченных впустую. Каждая покупка копится в твой личный ранг — а чем выше ранг, тем дешевле тебе обходится всё остальное. Навсегда и на автомате: без подписок, без обнуления в конце месяца, без «собери и потеряй». Ты покупаешь читы как обычно — система сама делает их для тебя дешевле с каждым разом.
+              {t(
+                'У Ghost не бывает денег, потраченных впустую. Каждая покупка копится в твой личный ранг — а чем выше ранг, тем дешевле тебе обходится всё остальное. Навсегда и на автомате: без подписок, без обнуления в конце месяца, без «собери и потеряй». Ты покупаешь читы как обычно — система сама делает их для тебя дешевле с каждым разом.',
+                'At Ghost, no money is ever wasted. Every purchase accumulates into your personal rank — and the higher your rank, the cheaper everything becomes. Forever and automatic: no subscriptions, no monthly resets.'
+              )}
             </p>
           </div>
         </Reveal>
@@ -107,18 +116,22 @@ export const RankingPage: React.FC = () => {
         {/* 5 Ranks Section */}
         <section style={{ marginTop: 72 }}>
           <div style={{ fontSize: 12, color: 'var(--color-accent)', fontWeight: 700, letterSpacing: '0.08em' }}>
-            5 РАНГОВ · ПУТЬ НАВЕРХ
+            {t('5 РАНГОВ · ПУТЬ НАВЕРХ', '5 RANKS · PATH TO THE TOP')}
           </div>
           <h2 className="font-display" style={{ fontSize: 'clamp(36px, 4.5vw, 56px)', margin: '8px 0 10px' }}>
-            ОТ ПРИЗРАКА ДО ВЛАДЫКИ
+            {t('ОТ ПРИЗРАКА ДО ВЛАДЫКИ', 'FROM GHOST TO OVERLORD')}
           </h2>
           <p style={{ color: 'var(--color-muted)', fontSize: 15, maxWidth: 660 }}>
-            Ранг держится на одной цифре — сколько ты потратил у нас за всё время. Она не сгорает, не откатывается и включается в каждую твою следующую покупку.
+            {t(
+              'Ранг держится на одной цифре — сколько ты потратил у нас за всё время. Она не сгорает, не откатывается и включается в каждую твою следующую покупку.',
+              'Your rank is based on one number — your total lifetime spend. It never expires, never rolls back, and applies to every future order.'
+            )}
           </p>
 
           <div style={{ display: 'grid', gap: 18, marginTop: 32 }}>
             {RANKS.map((rank, idx) => {
               const isCurrent = user && currentRank.id === rank.id;
+              const en = RANK_EN[rank.id];
               return (
                 <Reveal key={rank.id} delay={idx * 60}>
                   <div
@@ -134,7 +147,9 @@ export const RankingPage: React.FC = () => {
                   >
                     <div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                        <span style={{ fontSize: 12, color: '#98a6ff', fontWeight: 700 }}>{rank.level}</span>
+                        <span style={{ fontSize: 12, color: '#98a6ff', fontWeight: 700 }}>
+                          {t(rank.level, en?.level || rank.level)}
+                        </span>
                         {isCurrent && (
                           <span
                             style={{
@@ -146,24 +161,24 @@ export const RankingPage: React.FC = () => {
                               color: 'var(--color-success)',
                             }}
                           >
-                            Ваш ранг
+                            {t('Ваш ранг', 'Your rank')}
                           </span>
                         )}
                       </div>
                       <h3 className="font-display" style={{ fontSize: 38, margin: '6px 0 0' }}>
-                        {rank.name}
+                        {t(rank.name, en?.name || rank.name)}
                       </h3>
                     </div>
 
                     <div style={{ display: 'flex', gap: 28 }}>
                       <div>
-                        <div style={{ fontSize: 12, color: 'var(--color-muted)' }}>Порог</div>
+                        <div style={{ fontSize: 12, color: 'var(--color-muted)' }}>{t('Порог', 'Threshold')}</div>
                         <div className="font-display" style={{ fontSize: 28 }}>
                           {rank.thresholdRub.toLocaleString('ru-RU')} ₽
                         </div>
                       </div>
                       <div>
-                        <div style={{ fontSize: 12, color: 'var(--color-muted)' }}>Скидка</div>
+                        <div style={{ fontSize: 12, color: 'var(--color-muted)' }}>{t('Скидка', 'Discount')}</div>
                         <div className="font-display-gradient" style={{ fontSize: 28 }}>
                           {rank.discountPercent}%
                         </div>
@@ -172,10 +187,10 @@ export const RankingPage: React.FC = () => {
 
                     <div>
                       <p style={{ margin: 0, fontSize: 14, color: 'var(--color-muted)', lineHeight: 1.5 }}>
-                        {rank.summary}
+                        {t(rank.summary, en?.summary || rank.summary)}
                       </p>
                       <ul style={{ listStyle: 'none', padding: 0, margin: '10px 0 0', display: 'grid', gap: 6 }}>
-                        {rank.perks.map((perk) => (
+                        {t(rank.perks, en?.perks || rank.perks).map((perk) => (
                           <li key={perk} style={{ fontSize: 13, color: '#d8e0ff', display: 'flex', gap: 8 }}>
                             <Check size={15} color="#8fffb6" style={{ flexShrink: 0, marginTop: 2 }} />
                             <span>{perk}</span>

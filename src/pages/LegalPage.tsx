@@ -1,26 +1,34 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { MaskText } from '../components/MaskText';
+import { useT } from '../utils/i18n';
 
 interface LegalPageProps {
   type: 'terms' | 'privacy';
 }
 
 export const LegalPage: React.FC<LegalPageProps> = ({ type }) => {
+  const t = useT();
   const isTerms = type === 'terms';
 
   return (
     <main style={{ paddingTop: 100 }}>
       <div className="ghost-container" style={{ maxWidth: 880 }}>
         <div style={{ fontSize: 13, color: 'var(--color-muted)', display: 'flex', gap: 10 }}>
-          <Link to="/" style={{ color: '#c4ceff' }}>Главная</Link>
+          <Link to="/" style={{ color: '#c4ceff' }}>{t('Главная', 'Home')}</Link>
           <span>→</span>
-          <span>{isTerms ? 'Пользовательское соглашение' : 'Политика конфиденциальности'}</span>
+          <span>
+            {isTerms
+              ? t('Пользовательское соглашение', 'Terms of Service')
+              : t('Политика конфиденциальности', 'Privacy Policy')}
+          </span>
         </div>
 
         <MaskText as="h1" eager>
           <span className="font-display" style={{ fontSize: 'clamp(36px, 5.5vw, 68px)', display: 'block', marginTop: 22 }}>
-            {isTerms ? 'ПОЛЬЗОВАТЕЛЬСКОЕ СОГЛАШЕНИЕ' : 'ПОЛИТИКА КОНФИДЕНЦИАЛЬНОСТИ'}
+            {isTerms
+              ? t('ПОЛЬЗОВАТЕЛЬСКОЕ СОГЛАШЕНИЕ', 'TERMS OF SERVICE')
+              : t('ПОЛИТИКА КОНФИДЕНЦИАЛЬНОСТИ', 'PRIVACY POLICY')}
           </span>
         </MaskText>
 

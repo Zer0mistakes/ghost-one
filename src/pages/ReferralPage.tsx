@@ -5,30 +5,35 @@ import { REFERRAL_RULES, REFERRAL_STEPS } from '../data/loyalty';
 import { useStore } from '../context/StoreContext';
 import { MaskText } from '../components/MaskText';
 import { Reveal } from '../components/Reveal';
+import { useT } from '../utils/i18n';
 
 export const ReferralPage: React.FC = () => {
   const { user } = useStore();
+  const t = useT();
 
   return (
     <main style={{ paddingTop: 100 }}>
       <div className="ghost-container">
         <div style={{ fontSize: 13, color: 'var(--color-muted)', display: 'flex', gap: 10 }}>
-          <Link to="/" style={{ color: '#c4ceff' }}>Главная</Link>
+          <Link to="/" style={{ color: '#c4ceff' }}>{t('Главная', 'Home')}</Link>
           <span>→</span>
-          <span>Рефералы</span>
+          <span>{t('Рефералы', 'Referrals')}</span>
         </div>
 
         <div style={{ marginTop: 28 }}>
           <div style={{ fontSize: 12, color: 'var(--color-accent)', fontWeight: 700, letterSpacing: '0.1em' }}>
-            GHOST · БОНУС
+            {t('GHOST · БОНУС', 'GHOST · BONUS')}
           </div>
           <MaskText as="h1" eager>
             <span className="font-display" style={{ fontSize: 'clamp(42px, 6.2vw, 84px)', display: 'block', marginTop: 6 }}>
-              РЕФЕРАЛЬНАЯ ПРОГРАММА
+              {t('РЕФЕРАЛЬНАЯ ПРОГРАММА', 'REFERRAL PROGRAM')}
             </span>
           </MaskText>
           <p style={{ color: 'var(--color-muted)', fontSize: 16, marginTop: 10 }}>
-            Зови друзей — получай бонус за каждого. Отдельно от рангов, работает с первого дня.
+            {t(
+              'Зови друзей — получай бонус за каждого. Отдельно от рангов, работает с первого дня.',
+              'Invite friends — earn a bonus for each one. Separate from ranks, active from day one.'
+            )}
           </p>
         </div>
 
@@ -47,10 +52,13 @@ export const ReferralPage: React.FC = () => {
               WIN-WIN
             </div>
             <h2 className="font-display" style={{ fontSize: 'clamp(32px, 4vw, 48px)', margin: '6px 0 8px' }}>
-              И ТЕБЕ, И ДРУГУ
+              {t('И ТЕБЕ, И ДРУГУ', 'FOR YOU & YOUR FRIEND')}
             </h2>
             <p style={{ color: 'var(--color-muted)', fontSize: 15, margin: 0 }}>
-              Никто не в минусе: друг экономит на первой покупке, ты получаешь бонус после того, как он оплатил. Честный обмен в обе стороны.
+              {t(
+                'Никто не в минусе: друг экономит на первой покупке, ты получаешь бонус после того, как он оплатил. Честный обмен в обе стороны.',
+                'Win-win: your friend saves on their first order, and you get a balance bonus once they pay.'
+              )}
             </p>
 
             <div
@@ -173,7 +181,7 @@ export const ReferralPage: React.FC = () => {
             to={user ? '/profile/referral-system' : '/auth/login?redirect=/profile/referral-system'}
             className="pill-btn-primary"
           >
-            Открыть реферальный кабинет <ArrowRight size={16} />
+            {t('Открыть реферальный кабинет', 'Open referral dashboard')} <ArrowRight size={16} />
           </Link>
         </div>
       </div>

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { X, Headphones, Send, CheckCircle2 } from 'lucide-react';
 import toast from 'react-hot-toast';
+import { useT } from '../utils/i18n';
 
 interface SupportModalProps {
   open: boolean;
@@ -8,6 +9,7 @@ interface SupportModalProps {
 }
 
 export const SupportModal: React.FC<SupportModalProps> = ({ open, onClose }) => {
+  const t = useT();
   const [topic, setTopic] = useState('Запуск и настройка');
   const [message, setMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
@@ -77,9 +79,9 @@ export const SupportModal: React.FC<SupportModalProps> = ({ open, onClose }) => 
             <Headphones size={20} color="#98a6ff" />
           </div>
           <div>
-            <h3 style={{ margin: 0, fontSize: 22, fontWeight: 800 }}>Поддержка Ghost 24/7</h3>
+            <h3 style={{ margin: 0, fontSize: 22, fontWeight: 800 }}>{t('Поддержка Ghost 24/7', 'Ghost Support 24/7')}</h3>
             <div style={{ fontSize: 13, color: 'var(--color-success)' }}>
-              ● Среднее время ответа: 5–15 минут
+              {t('● Среднее время ответа: 5–15 минут', '● Average reply time: 5–15 min')}
             </div>
           </div>
         </div>
@@ -159,10 +161,10 @@ export const SupportModal: React.FC<SupportModalProps> = ({ open, onClose }) => 
                 rel="noreferrer"
                 style={{ fontSize: 13, color: '#98a6ff' }}
               >
-                Или напишите в Telegram →
+                {t('Или напишите в Telegram →', 'Or message us on Telegram →')}
               </a>
               <button type="submit" className="pill-btn-primary" style={{ padding: '11px 22px' }}>
-                <Send size={15} /> Отправить тикет
+                <Send size={15} /> {t('Отправить тикет', 'Send ticket')}
               </button>
             </div>
           </form>

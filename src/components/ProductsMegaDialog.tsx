@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { X, ArrowUpRight } from 'lucide-react';
 import { PRODUCTS, getMinPrice } from '../data/products';
+import { useT } from '../utils/i18n';
 
 interface ProductsMegaDialogProps {
   open: boolean;
@@ -9,6 +10,7 @@ interface ProductsMegaDialogProps {
 }
 
 export const ProductsMegaDialog: React.FC<ProductsMegaDialogProps> = ({ open, onClose }) => {
+  const t = useT();
   if (!open) return null;
 
   return (
@@ -31,10 +33,10 @@ export const ProductsMegaDialog: React.FC<ProductsMegaDialogProps> = ({ open, on
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 32 }}>
           <div>
             <h2 className="font-display-gradient" style={{ fontSize: 'clamp(40px, 5vw, 64px)', margin: 0 }}>
-              ПРОДУКЦИЯ
+              {t('ПРОДУКЦИЯ', 'PRODUCTS')}
             </h2>
             <p style={{ color: 'var(--color-muted)', marginTop: 8 }}>
-              Весь арсенал Ghost ({PRODUCTS.length} продуктов) · мгновенная выдача ключей
+              {t(`Весь арсенал Ghost (${PRODUCTS.length} продуктов) · мгновенная выдача ключей`, `Full Ghost arsenal (${PRODUCTS.length} products) · instant key delivery`)}
             </p>
           </div>
           <button
@@ -96,7 +98,7 @@ export const ProductsMegaDialog: React.FC<ProductsMegaDialogProps> = ({ open, on
                 </div>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: '#98a6ff', fontWeight: 700 }}>
-                <span>от {getMinPrice(p)} ₽</span>
+                <span>{t('от', 'from')} {getMinPrice(p)} ₽</span>
                 <ArrowUpRight size={16} />
               </div>
             </Link>
@@ -105,10 +107,10 @@ export const ProductsMegaDialog: React.FC<ProductsMegaDialogProps> = ({ open, on
 
         <div style={{ display: 'flex', gap: 14, marginTop: 28, flexWrap: 'wrap' }}>
           <Link to="/instructions" onClick={onClose} className="pill-btn-ghost">
-            Инструкции по запуску
+            {t('Инструкции по запуску', 'Setup instructions')}
           </Link>
           <Link to="/faq" onClick={onClose} className="pill-btn-ghost">
-            Популярные вопросы (FAQ)
+            {t('Популярные вопросы (FAQ)', 'FAQ')}
           </Link>
         </div>
       </div>

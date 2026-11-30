@@ -4,6 +4,7 @@ import toast from 'react-hot-toast';
 import { ProfileShell } from '../components/ProfileShell';
 import { ROULETTE_CASES, type RouletteDrop } from '../data/loyalty';
 import { useStore } from '../context/StoreContext';
+import { useT } from '../utils/i18n';
 
 const RARITY_STYLES: Record<
   RouletteDrop['rarity'],
@@ -62,6 +63,7 @@ function DropTypeIcon({ type, color }: { type: RouletteDrop['type']; color: stri
 
 export const RoulettePage: React.FC = () => {
   const { souls, rouletteHistory, spinRoulette, addDemoSouls } = useStore();
+  const t = useT();
   const [selectedCaseId, setSelectedCaseId] = useState(ROULETTE_CASES[0].id);
   const [spinning, setSpinning] = useState(false);
   const [offsetPx, setOffsetPx] = useState(IDLE_OFFSET);
@@ -139,8 +141,11 @@ export const RoulettePage: React.FC = () => {
 
   return (
     <ProfileShell
-      title="РУЛЕТКА НА «ДУШИ»"
-      subtitle="Открывай кейсы за Души, полученные с покупок, и забирай ключи, промокоды или баланс."
+      title={t('РУЛЕТКА НА «ДУШИ»', 'SOUL ROULETTE')}
+      subtitle={t(
+        'Открывай кейсы за Души, полученные с покупок, и забирай ключи, промокоды или баланс.',
+        'Open cases with Souls earned from orders and win keys, promo codes, or store balance.'
+      )}
     >
       {/* Case Selector */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: 16 }}>
@@ -336,7 +341,9 @@ export const RoulettePage: React.FC = () => {
             style={{ padding: '14px 32px' }}
           >
             <Sparkles size={16} />
-            {spinning ? 'Крутим рулетку...' : `Открыть за ${activeCase.costSouls} Душ`}
+            {spinning
+              ? t('Крутим рулетку...', 'Spinning...')
+              : t(`Открыть за ${activeCase.costSouls} Душ`, `Open for ${activeCase.costSouls} Souls`)}
           </button>
 
           <button
@@ -345,12 +352,12 @@ export const RoulettePage: React.FC = () => {
             onClick={() => addDemoSouls(500)}
             className="pill-btn-ghost"
           >
-            <Plus size={15} /> Пополнить +500 Душ (демо)
+            <Plus size={15} /> {t('Пополнить +500 Душ (демо)', 'Add +500 Souls (demo)')}
           </button>
         </div>
 
         <div style={{ fontSize: 14, color: 'var(--color-muted)' }}>
-          Доступно: <strong style={{ color: '#fff' }}>{souls} Душ</strong>
+          {t('Доступно:', 'Available:')} <strong style={{ color: '#fff' }}>{souls} {t('Душ', 'Souls')}</strong>
         </div>
       </div>
 
@@ -368,7 +375,9 @@ export const RoulettePage: React.FC = () => {
         >
           <Trophy size={28} color="var(--color-success)" />
           <div>
-            <div style={{ fontSize: 12, color: 'var(--color-success)', fontWeight: 700 }}>ВЫПАЛ ДРОП!</div>
+            <div style={{ fontSize: 12, color: 'var(--color-success)', fontWeight: 700 }}>
+              {t('ВЫПАЛ ДРОП!', 'DROP WON!')}
+            </div>
             <div style={{ fontSize: 20, fontWeight: 800 }}>{wonDrop.label}</div>
           </div>
         </div>
@@ -378,7 +387,7 @@ export const RoulettePage: React.FC = () => {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))', gap: 20, marginTop: 30 }}>
         <div className="ghost-card" style={{ padding: 24 }}>
           <h3 className="font-display" style={{ fontSize: 26, margin: '0 0 14px' }}>
-            СОДЕРЖИМОЕ КЕЙСА
+            {t('СОДЕРЖИМОЕ КЕЙСА', 'CASE CONTENTS')}
           </h3>
           <div style={{ display: 'grid', gap: 8 }}>
             {activeCase.drops.map((d) => {
@@ -412,11 +421,11 @@ export const RoulettePage: React.FC = () => {
 
         <div className="ghost-card" style={{ padding: 24 }}>
           <h3 className="font-display" style={{ fontSize: 26, margin: '0 0 14px' }}>
-            ПОСЛЕДНИЕ ОТКРЫТИЯ
+            {t('ПОСЛЕДНИЕ ОТКРЫТИЯ', 'RECENT DROPS')}
           </h3>
           {rouletteHistory.length === 0 ? (
             <p style={{ color: 'var(--color-muted)', fontSize: 14 }}>
-              Откройте первый кейс, чтобы увидеть историю ваших дропов.
+              {t('Откройте первый кейс, чтобы увидеть историю ваших дропов.', 'Open your first case to see your drop history.')}
             </p>
           ) : (
             <div style={{ display: 'grid', gap: 8 }}>

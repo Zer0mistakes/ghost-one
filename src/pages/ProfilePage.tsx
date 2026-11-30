@@ -4,6 +4,8 @@ import { Copy, Crown, KeyRound, Ticket, Send } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { ProfileShell } from '../components/ProfileShell';
 import { useStore } from '../context/StoreContext';
+import { useT } from '../utils/i18n';
+import { RANK_EN } from '../data/translations';
 
 export const ProfilePage: React.FC = () => {
   const {
@@ -16,6 +18,7 @@ export const ProfilePage: React.FC = () => {
     activatePromo,
     toggleTelegramLink,
   } = useStore();
+  const t = useT();
   const [promoCode, setPromoCode] = useState('');
 
   const handlePromo = (e: React.FormEvent) => {
@@ -27,18 +30,23 @@ export const ProfilePage: React.FC = () => {
 
   return (
     <ProfileShell
-      title="ЛИЧНЫЙ КАБИНЕТ"
-      subtitle="Ваши лицензионные ключи, накопительный ранг, привязки и активация промокодов."
+      title={t('ЛИЧНЫЙ КАБИНЕТ', 'USER DASHBOARD')}
+      subtitle={t(
+        'Ваши лицензионные ключи, накопительный ранг, привязки и активация промокодов.',
+        'Your license keys, lifetime rank progress, linked accounts, and promo code redemption.'
+      )}
     >
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 20 }}>
         {/* Rank Progress Card */}
         <div className="ghost-card" style={{ padding: 26 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span style={{ fontSize: 12, color: '#98a6ff', fontWeight: 700 }}>{currentRank.level}</span>
+            <span style={{ fontSize: 12, color: '#98a6ff', fontWeight: 700 }}>
+              {t(currentRank.level, RANK_EN[currentRank.id]?.level || currentRank.level)}
+            </span>
             <Crown size={20} color="#98a6ff" />
           </div>
           <h2 className="font-display" style={{ fontSize: 40, margin: '8px 0 4px' }}>
-            {currentRank.name}
+            {t(currentRank.name, RANK_EN[currentRank.id]?.name || currentRank.name)}
           </h2>
           <div style={{ fontSize: 14, color: 'var(--color-success)', fontWeight: 700 }}>
             Постоянная скидка: −{currentRank.discountPercent}%
@@ -129,16 +137,16 @@ export const ProfilePage: React.FC = () => {
       {/* License Keys & Orders */}
       <section style={{ marginTop: 32 }}>
         <h2 className="font-display" style={{ fontSize: 34, margin: '0 0 16px' }}>
-          АКТИВНЫЕ КЛЮЧИ И ЗАКАЗЫ ({orders.length})
+          {t('АКТИВНЫЕ КЛЮЧИ И ЗАКАЗЫ', 'ACTIVE KEYS & ORDERS')} ({orders.length})
         </h2>
 
         {orders.length === 0 ? (
           <div className="ghost-card" style={{ padding: 32, textAlign: 'center' }}>
             <p style={{ color: 'var(--color-muted)', margin: '0 0 16px' }}>
-              У вас пока нет купленных ключей.
+              {t('У вас пока нет купленных ключей.', 'You have no purchased keys yet.')}
             </p>
             <Link to="/ghost-rob-run" className="pill-btn-primary">
-              Выбрать чит в каталоге
+              {t('Выбрать чит в каталоге', 'Browse catalog')}
             </Link>
           </div>
         ) : (

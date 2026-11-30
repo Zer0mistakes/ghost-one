@@ -5,17 +5,19 @@ import { HALL_OF_FAME } from '../data/loyalty';
 import { useStore } from '../context/StoreContext';
 import { MaskText } from '../components/MaskText';
 import { Reveal } from '../components/Reveal';
+import { useT } from '../utils/i18n';
 
 export const GiveawayPage: React.FC = () => {
   const { giveawayJoined, enterGiveaway } = useStore();
+  const t = useT();
 
   return (
     <main style={{ paddingTop: 100 }}>
       <div className="ghost-container">
         <div style={{ fontSize: 13, color: 'var(--color-muted)', display: 'flex', gap: 10 }}>
-          <Link to="/" style={{ color: '#c4ceff' }}>Главная</Link>
+          <Link to="/" style={{ color: '#c4ceff' }}>{t('Главная', 'Home')}</Link>
           <span>→</span>
-          <span>Розыгрыши</span>
+          <span>{t('Розыгрыши', 'Giveaways')}</span>
         </div>
 
         {/* Hero Trophy Card */}
@@ -49,11 +51,14 @@ export const GiveawayPage: React.FC = () => {
 
           <MaskText as="h1" eager>
             <span className="font-display-gradient" style={{ fontSize: 'clamp(40px, 5.5vw, 72px)' }}>
-              СЕЙЧАС РОЗЫГРЫШЕЙ НЕТ
+              {t('СЕЙЧАС РОЗЫГРЫШЕЙ НЕТ', 'NO ACTIVE GIVEAWAYS')}
             </span>
           </MaskText>
           <p style={{ color: 'var(--color-muted)', fontSize: 16, maxWidth: 540, margin: '12px auto 0', lineHeight: 1.55 }}>
-            Новый запустим совсем скоро. А пока — зал славы: те, кому уже повезло.
+            {t(
+              'Новый запустим совсем скоро. А пока — зал славы: те, кому уже повезло.',
+              'A new drop is launching soon. Meanwhile, check out our Hall of Fame.'
+            )}
           </p>
 
           <div style={{ marginTop: 26, display: 'flex', justifyContent: 'center', gap: 12, flexWrap: 'wrap' }}>
@@ -72,15 +77,15 @@ export const GiveawayPage: React.FC = () => {
                   gap: 8,
                 }}
               >
-                <CheckCircle2 size={16} /> Вы в списке предрегистрации на следующий дроп!
+                <CheckCircle2 size={16} /> {t('Вы в списке предрегистрации на следующий дроп!', 'You are pre-registered for the next drop!')}
               </span>
             ) : (
               <button type="button" onClick={enterGiveaway} className="pill-btn-primary">
-                <Sparkles size={16} /> Занять место в следующем дропе
+                <Sparkles size={16} /> {t('Занять место в следующем дропе', 'Reserve spot in next drop')}
               </button>
             )}
             <Link to="/profile/roulette" className="pill-btn-secondary">
-              Открыть кейсы в рулетке
+              {t('Открыть кейсы в рулетке', 'Open roulette cases')}
             </Link>
           </div>
         </section>
@@ -88,10 +93,10 @@ export const GiveawayPage: React.FC = () => {
         {/* Hall of Fame */}
         <section style={{ marginTop: 72 }}>
           <h2 className="font-display" style={{ fontSize: 'clamp(34px, 4.5vw, 54px)', margin: '0 0 8px' }}>
-            ЗАЛ СЛАВЫ
+            {t('ЗАЛ СЛАВЫ', 'HALL OF FAME')}
           </h2>
           <p style={{ color: 'var(--color-muted)', fontSize: 15, marginBottom: 28 }}>
-            Победители прошлых розыгрышей — этот ещё впереди
+            {t('Победители прошлых розыгрышей — этот ещё впереди', 'Past giveaway winners — the next one is coming')}
           </p>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 18 }}>

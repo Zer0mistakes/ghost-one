@@ -5,9 +5,11 @@ import { PARTNER_PERKS, PARTNER_PLATFORMS, PARTNER_TIERS } from '../data/loyalty
 import { useStore } from '../context/StoreContext';
 import { MaskText } from '../components/MaskText';
 import { Reveal } from '../components/Reveal';
+import { useT } from '../utils/i18n';
 
 export const MediaPartnershipPage: React.FC = () => {
   const { partner, applyPartner } = useStore();
+  const t = useT();
   const navigate = useNavigate();
 
   const [platform, setPlatform] = useState(PARTNER_PLATFORMS[0]);
@@ -24,22 +26,25 @@ export const MediaPartnershipPage: React.FC = () => {
     <main style={{ paddingTop: 100 }}>
       <div className="ghost-container">
         <div style={{ fontSize: 13, color: 'var(--color-muted)', display: 'flex', gap: 10 }}>
-          <Link to="/" style={{ color: '#c4ceff' }}>Главная</Link>
+          <Link to="/" style={{ color: '#c4ceff' }}>{t('Главная', 'Home')}</Link>
           <span>→</span>
-          <span>Партнёрство</span>
+          <span>{t('Партнёрство', 'Partnership')}</span>
         </div>
 
         <div style={{ marginTop: 28 }}>
           <div style={{ fontSize: 12, color: 'var(--color-accent)', fontWeight: 700, letterSpacing: '0.1em' }}>
-            GHOST · ПАРТНЁРСТВО
+            {t('GHOST · ПАРТНЁРСТВО', 'GHOST · PARTNERSHIP')}
           </div>
           <MaskText as="h1" eager>
             <span className="font-display" style={{ fontSize: 'clamp(42px, 6.2vw, 84px)', display: 'block', marginTop: 6 }}>
-              МЕДИА-ПАРТНЁРСТВО
+              {t('МЕДИА-ПАРТНЁРСТВО', 'MEDIA PARTNERSHIP')}
             </span>
           </MaskText>
           <p style={{ color: 'var(--color-muted)', fontSize: 16, marginTop: 10 }}>
-            Приводишь аудиторию — берёшь до 40 % с каждой покупки. Автоматически и прозрачно.
+            {t(
+              'Приводишь аудиторию — берёшь до 40 % с каждой покупки. Автоматически и прозрачно.',
+              'Bring your audience — earn up to 40% commission on every order. Automatic and transparent.'
+            )}
           </p>
         </div>
 

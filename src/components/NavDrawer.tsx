@@ -140,25 +140,25 @@ export const NavDrawer: React.FC<NavDrawerProps> = ({
             <div className="accordion-inner">
               <div style={{ display: 'grid', gap: 6, padding: '8px 8px 4px 16px' }}>
                 <Link to="/instructions" onClick={onClose} style={subLinkStyle}>
-                  Инструкции
+                  {lang === 'ru' ? 'Инструкции' : 'Instructions'}
                 </Link>
                 <Link to="/faq" onClick={onClose} style={subLinkStyle}>
-                  Популярные вопросы (FAQ)
+                  {lang === 'ru' ? 'Популярные вопросы (FAQ)' : 'FAQ'}
                 </Link>
                 <Link to="/ranking-system" onClick={onClose} style={subLinkStyle}>
-                  Система рангов
+                  {lang === 'ru' ? 'Система рангов' : 'Ranking system'}
                 </Link>
                 <Link to="/referral-program" onClick={onClose} style={subLinkStyle}>
-                  Реферальная программа
+                  {lang === 'ru' ? 'Реферальная программа' : 'Referral program'}
                 </Link>
                 <Link to="/media-partnership" onClick={onClose} style={subLinkStyle}>
-                  Медиа-партнёрство
+                  {lang === 'ru' ? 'Медиа-партнёрство' : 'Media partnership'}
                 </Link>
                 <Link to="/terms" onClick={onClose} style={subLinkStyle}>
-                  Пользовательское соглашение
+                  {lang === 'ru' ? 'Пользовательское соглашение' : 'Terms of Service'}
                 </Link>
                 <Link to="/privacy" onClick={onClose} style={subLinkStyle}>
-                  Политика конфиденциальности
+                  {lang === 'ru' ? 'Политика конфиденциальности' : 'Privacy Policy'}
                 </Link>
               </div>
             </div>

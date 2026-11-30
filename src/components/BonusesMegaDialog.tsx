@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { X, Send, MessageSquare, PlaySquare } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
+import { useT } from '../utils/i18n';
 
 interface BonusesMegaDialogProps {
   open: boolean;
@@ -15,6 +16,7 @@ export const BonusesMegaDialog: React.FC<BonusesMegaDialogProps> = ({
   onOpenPromo,
 }) => {
   const { globalStats } = useStore();
+  const t = useT();
 
   useEffect(() => {
     if (!open) return;
@@ -55,10 +57,13 @@ export const BonusesMegaDialog: React.FC<BonusesMegaDialogProps> = ({
               className="font-display-gradient"
               style={{ fontSize: 'clamp(48px, 6vw, 72px)', margin: 0 }}
             >
-              БОНУСЫ
+              {t('БОНУСЫ', 'BONUSES')}
             </h2>
             <p style={{ color: 'var(--color-muted)', fontSize: 15, marginTop: 10, maxWidth: 420, lineHeight: 1.5 }}>
-              Розыгрыши, рулетка, рефералка и ранги — забирай выгоду по прямым ссылкам.
+              {t(
+                'Розыгрыши, рулетка, рефералка и ранги — забирай выгоду по прямым ссылкам.',
+                'Giveaways, roulette, referrals and ranks — grab every perk via direct links.'
+              )}
             </p>
           </div>
 
@@ -93,56 +98,56 @@ export const BonusesMegaDialog: React.FC<BonusesMegaDialogProps> = ({
         >
           {/* Column 1: ИГРАЙ */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: 36 }}>
-            <div style={colHeaderStyle}>ИГРАЙ</div>
+            <div style={colHeaderStyle}>{t('ИГРАЙ', 'PLAY')}</div>
 
             <Link to="/profile/roulette" onClick={onClose} style={itemBlockStyle}>
               <div style={itemTitleRowStyle}>
-                <span className="font-display" style={itemTitleStyle}>РУЛЕТКА</span>
+                <span className="font-display" style={itemTitleStyle}>{t('РУЛЕТКА', 'ROULETTE')}</span>
                 <span style={newBadgeStyle}>NEW</span>
               </div>
-              <p style={itemDescStyle}>Открывай кейсы на «Души» и забирай дропы</p>
+              <p style={itemDescStyle}>{t('Открывай кейсы на «Души» и забирай дропы', 'Open Soul cases and claim drops')}</p>
             </Link>
 
             <Link to="/giveaway" onClick={onClose} style={itemBlockStyle}>
               <div style={itemTitleRowStyle}>
-                <span className="font-display" style={itemTitleStyle}>РОЗЫГРЫШИ</span>
+                <span className="font-display" style={itemTitleStyle}>{t('РОЗЫГРЫШИ', 'GIVEAWAYS')}</span>
                 <span style={newBadgeStyle}>NEW</span>
               </div>
-              <p style={itemDescStyle}>Участвуй и выигрывай призы за покупки</p>
+              <p style={itemDescStyle}>{t('Участвуй и выигрывай призы за покупки', 'Join and win prizes for your purchases')}</p>
             </Link>
           </div>
 
           {/* Column 2: ЗАРАБАТЫВАЙ */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: 36 }}>
-            <div style={colHeaderStyle}>ЗАРАБАТЫВАЙ</div>
+            <div style={colHeaderStyle}>{t('ЗАРАБАТЫВАЙ', 'EARN')}</div>
 
             <Link to="/referral-program" onClick={onClose} style={itemBlockStyle}>
               <div style={itemTitleRowStyle}>
-                <span className="font-display" style={itemTitleStyle}>РЕФЕРАЛЫ</span>
+                <span className="font-display" style={itemTitleStyle}>{t('РЕФЕРАЛЫ', 'REFERRALS')}</span>
                 <span style={pillBadgeStyle}>+10%</span>
               </div>
-              <p style={itemDescStyle}>Зови друзей — бонус тебе и скидка другу</p>
+              <p style={itemDescStyle}>{t('Зови друзей — бонус тебе и скидка другу', 'Invite friends — bonus for you & discount for them')}</p>
             </Link>
 
             <Link to="/media-partnership" onClick={onClose} style={itemBlockStyle}>
               <div style={itemTitleRowStyle}>
-                <span className="font-display" style={itemTitleStyle}>МЕДИА-ПАРТНЁРСТВО</span>
+                <span className="font-display" style={itemTitleStyle}>{t('МЕДИА-ПАРТНЁРСТВО', 'MEDIA PARTNERS')}</span>
                 <span style={pillBadgeStyle}>20-50%</span>
               </div>
-              <p style={itemDescStyle}>Зарабатывай комиссию за приведённых</p>
+              <p style={itemDescStyle}>{t('Зарабатывай комиссию за приведённых', 'Earn commission on every referred order')}</p>
             </Link>
           </div>
 
           {/* Column 3: ПРИВИЛЕГИИ */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: 36 }}>
-            <div style={colHeaderStyle}>ПРИВИЛЕГИИ</div>
+            <div style={colHeaderStyle}>{t('ПРИВИЛЕГИИ', 'PERKS')}</div>
 
             <Link to="/ranking-system" onClick={onClose} style={itemBlockStyle}>
               <div style={itemTitleRowStyle}>
-                <span className="font-display" style={itemTitleStyle}>РАНГИ</span>
-                <span style={pillBadgeStyle}>ДО 20%</span>
+                <span className="font-display" style={itemTitleStyle}>{t('РАНГИ', 'RANKS')}</span>
+                <span style={pillBadgeStyle}>{t('ДО 20%', 'UP TO 20%')}</span>
               </div>
-              <p style={itemDescStyle}>Трать больше — скидки и привилегии растут</p>
+              <p style={itemDescStyle}>{t('Трать больше — скидки и привилегии растут', 'Spend more — discounts and perks grow')}</p>
             </Link>
 
             <button
@@ -151,10 +156,10 @@ export const BonusesMegaDialog: React.FC<BonusesMegaDialogProps> = ({
               style={{ ...itemBlockStyle, textAlign: 'left' }}
             >
               <div style={itemTitleRowStyle}>
-                <span className="font-display" style={itemTitleStyle}>ПРОМОКОД</span>
-                <span style={pillBadgeStyle}>БОНУС</span>
+                <span className="font-display" style={itemTitleStyle}>{t('ПРОМОКОД', 'PROMO CODE')}</span>
+                <span style={pillBadgeStyle}>{t('БОНУС', 'BONUS')}</span>
               </div>
-              <p style={itemDescStyle}>Активируй промокод и получи бонус на баланс</p>
+              <p style={itemDescStyle}>{t('Активируй промокод и получи бонус на баланс', 'Redeem a promo code for instant balance')}</p>
             </button>
           </div>
         </div>
@@ -174,31 +179,31 @@ export const BonusesMegaDialog: React.FC<BonusesMegaDialogProps> = ({
         >
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 36 }}>
             <span style={{ fontSize: 12, color: 'var(--color-muted)', letterSpacing: '0.08em' }}>
-              ЗА ВСЁ ВРЕМЯ
+              {t('ЗА ВСЁ ВРЕМЯ', 'ALL TIME')}
             </span>
             <div>
               <div className="font-display" style={{ fontSize: 28 }}>
                 {globalStats.totalBonusRub.toLocaleString('ru-RU')} ₽
               </div>
-              <div style={{ fontSize: 12, color: 'var(--color-muted)' }}>выдано бонусами</div>
+              <div style={{ fontSize: 12, color: 'var(--color-muted)' }}>{t('выдано бонусами', 'given in bonuses')}</div>
             </div>
             <div>
               <div className="font-display" style={{ fontSize: 28 }}>
                 {globalStats.totalWinners}
               </div>
-              <div style={{ fontSize: 12, color: 'var(--color-muted)' }}>победителей</div>
+              <div style={{ fontSize: 12, color: 'var(--color-muted)' }}>{t('победителей', 'winners')}</div>
             </div>
             <div>
               <div className="font-display" style={{ fontSize: 28 }}>
                 {globalStats.totalCasesOpened}
               </div>
-              <div style={{ fontSize: 12, color: 'var(--color-muted)' }}>кейсов открыто</div>
+              <div style={{ fontSize: 12, color: 'var(--color-muted)' }}>{t('кейсов открыто', 'cases opened')}</div>
             </div>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
             <span style={{ fontSize: 12, color: 'var(--color-muted)', letterSpacing: '0.08em' }}>
-              МЫ НА СВЯЗИ
+              {t('МЫ НА СВЯЗИ', 'STAY IN TOUCH')}
             </span>
             <a href="https://t.me/GhostsHere" target="_blank" rel="noreferrer" style={socialCircleStyle}>
               <Send size={15} />

@@ -4,6 +4,7 @@ import { ArrowLeft, Mail, Lock, User, Send, ShieldCheck } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useStore } from '../context/StoreContext';
 import { assetUrl } from '../utils/assetUrl';
+import { useT } from '../utils/i18n';
 
 interface AuthPageProps {
   initialMode?: 'login' | 'register';
@@ -15,6 +16,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({ initialMode = 'login' }) => 
   const navigate = useNavigate();
 
   const { login, register, loginDemo } = useStore();
+  const t = useT();
   const [mode, setMode] = useState<'login' | 'register'>(initialMode);
   const [email, setEmail] = useState('');
   const [nickname, setNickname] = useState('');
@@ -85,7 +87,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({ initialMode = 'login' }) => 
             />
             <div style={{ position: 'relative', zIndex: 2, display: 'flex', justifyContent: 'flex-end' }}>
               <Link to="/" className="pill-btn-ghost" style={{ fontSize: 13 }}>
-                <ArrowLeft size={15} /> Вернуться на главную
+                <ArrowLeft size={15} /> {t('Вернуться на главную', 'Back to home')}
               </Link>
             </div>
 
@@ -104,7 +106,10 @@ export const AuthPage: React.FC<AuthPageProps> = ({ initialMode = 'login' }) => 
                 color: '#e0e6ff',
               }}
             >
-              Вы находитесь на странице входа в аккаунт. Не показывайте свои данные никому.
+              {t(
+                'Вы находитесь на странице входа в аккаунт. Не показывайте свои данные никому.',
+                'You are on the account sign-in page. Never share your credentials with anyone.'
+              )}
             </div>
           </div>
 
@@ -112,10 +117,13 @@ export const AuthPage: React.FC<AuthPageProps> = ({ initialMode = 'login' }) => 
           <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
             <div style={{ textAlign: 'center', marginBottom: 22 }}>
               <h1 className="font-display" style={{ fontSize: 'clamp(40px, 5vw, 58px)', margin: 0 }}>
-                ДОБРО ПОЖАЛОВАТЬ!
+                {t('ДОБРО ПОЖАЛОВАТЬ!', 'WELCOME BACK!')}
               </h1>
               <p style={{ color: 'var(--color-muted)', fontSize: 14, marginTop: 8 }}>
-                Пройдите авторизацию, чтобы получить доступ к огромным возможностям! Бонусы, скидки и многое другое!
+                {t(
+                  'Пройдите авторизацию, чтобы получить доступ к огромным возможностям! Бонусы, скидки и многое другое!',
+                  'Sign in to unlock your rank discounts, Soul roulette, referral bonuses, and instant key delivery!'
+                )}
               </p>
             </div>
 
@@ -123,16 +131,16 @@ export const AuthPage: React.FC<AuthPageProps> = ({ initialMode = 'login' }) => 
               {/* 4 OAuth Pills */}
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 10 }}>
                 <button type="button" onClick={() => handleOAuth('Telegram')} style={oauthBtnStyle}>
-                  <Send size={15} color="#98a6ff" /> Войти через Telegram
+                  <Send size={15} color="#98a6ff" /> {t('Войти через Telegram', 'Sign in with Telegram')}
                 </button>
                 <button type="button" onClick={() => handleOAuth('Google')} style={oauthBtnStyle}>
-                  <span style={{ fontWeight: 800, color: '#98a6ff' }}>G</span> Войти через Google
+                  <span style={{ fontWeight: 800, color: '#98a6ff' }}>G</span> {t('Войти через Google', 'Sign in with Google')}
                 </button>
                 <button type="button" onClick={() => handleOAuth('Yandex')} style={oauthBtnStyle}>
-                  <span style={{ fontWeight: 800, color: '#98a6ff' }}>Я</span> Войти через Yandex
+                  <span style={{ fontWeight: 800, color: '#98a6ff' }}>Я</span> {t('Войти через Yandex', 'Sign in with Yandex')}
                 </button>
                 <button type="button" onClick={() => handleOAuth('Discord')} style={oauthBtnStyle}>
-                  <span style={{ fontWeight: 800, color: '#98a6ff' }}>D</span> Войти через Discord
+                  <span style={{ fontWeight: 800, color: '#98a6ff' }}>D</span> {t('Войти через Discord', 'Sign in with Discord')}
                 </button>
               </div>
 
@@ -162,7 +170,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({ initialMode = 'login' }) => 
                         : 'transparent',
                   }}
                 >
-                  Авторизация
+                  {t('Авторизация', 'Sign In')}
                 </button>
                 <button
                   type="button"
@@ -178,7 +186,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({ initialMode = 'login' }) => 
                         : 'transparent',
                   }}
                 >
-                  Регистрация
+                  {t('Регистрация', 'Register')}
                 </button>
               </div>
 
@@ -264,7 +272,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({ initialMode = 'login' }) => 
                       checked={humanCheck}
                       onChange={(e) => setHumanCheck(e.target.checked)}
                     />
-                    <span>Подтверждаю что я человек</span>
+                    <span>{t('Подтверждаю что я человек', 'I confirm I am human')}</span>
                   </label>
                   <span style={{ fontSize: 11, color: 'var(--color-muted)', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
                     <ShieldCheck size={13} color="#98a6ff" /> Protected by reCAPTCHA
@@ -272,7 +280,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({ initialMode = 'login' }) => 
                 </div>
 
                 <button type="submit" className="pill-btn-primary" style={{ width: '100%', padding: '14px 20px' }}>
-                  {mode === 'login' ? 'Авторизация' : 'Создать аккаунт (−15%)'}
+                  {mode === 'login' ? t('Авторизация', 'Sign In') : t('Создать аккаунт (−15%)', 'Create account (−15%)')}
                 </button>
 
                 <button
@@ -284,7 +292,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({ initialMode = 'login' }) => 
                   className="pill-btn-ghost"
                   style={{ width: '100%', padding: '11px 16px', fontSize: 13 }}
                 >
-                  Быстрый демо-вход (Ранг: Бездна · 850 Душ · 450 ₽)
+                  {t('Быстрый демо-вход (Ранг: Бездна · 850 Душ · 450 ₽)', 'Quick Demo Login (Abyss Rank · 850 Souls · 450 ₽)')}
                 </button>
               </form>
             </div>

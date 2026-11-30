@@ -17,7 +17,9 @@ import { GameIcon } from '../components/GameIcon';
 import { BenefitsGrid } from '../components/BenefitsGrid';
 import { GhostLogo } from '../components/GhostLogo';
 import { GAME_CATEGORIES, PRODUCTS, getMinPrice } from '../data/products';
+import { PRODUCT_EN } from '../data/translations';
 import { assetUrl } from '../utils/assetUrl';
+import { useT } from '../utils/i18n';
 import './HomePage.css';
 
 interface HomePageProps {
@@ -25,6 +27,7 @@ interface HomePageProps {
 }
 
 export const HomePage: React.FC<HomePageProps> = ({ onOpenSupport }) => {
+  const t = useT();
   const [selectedGame, setSelectedGame] = useState<string>('all');
   const [mouseOffset, setMouseOffset] = useState({ x: 0, y: 0 });
 
@@ -89,17 +92,20 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenSupport }) => {
         <div className="hero-bottom-bar">
           <Reveal eager direction="fade-up" duration={900} delay={250}>
             <p className="hero-lead">
-              Мы — призраки игрового мира. Внутриигровой софт, что делает тебя невидимым для античитов и непобедимым в бою. Надевай капюшон — и стань призраком вместе с нами.
+              {t(
+                'Мы — призраки игрового мира. Внутриигровой софт, что делает тебя невидимым для античитов и непобедимым в бою. Надевай капюшон — и стань призраком вместе с нами.',
+                'We are the ghosts of the gaming world. In-game software that makes you invisible to anti-cheats and unbeatable in battle. Pull up your hood — and become a ghost with us.'
+              )}
             </p>
           </Reveal>
 
           <Reveal eager direction="fade-up" duration={900} delay={350}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}>
               <button type="button" onClick={scrollToProducts} className="pill-btn-secondary">
-                Продукция
+                {t('Продукция', 'Products')}
               </button>
               <button type="button" onClick={onOpenSupport} className="pill-btn-primary">
-                Контакты
+                {t('Контакты', 'Contacts')}
               </button>
             </div>
           </Reveal>
@@ -111,13 +117,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenSupport }) => {
         <Reveal>
           <div className="about-heading-row">
             <span className="font-display" style={{ fontSize: 'clamp(44px, 7vw, 108px)' }}>
-              НЕМНОГО
+              {t('НЕМНОГО', 'A LITTLE')}
             </span>
             <div className="about-pill-image">
               <img src={assetUrl('images/about-pill.png')} alt="Ghost" />
             </div>
             <span className="font-display" style={{ fontSize: 'clamp(44px, 7vw, 108px)' }}>
-              О НАС
+              {t('О НАС', 'ABOUT US')}
             </span>
           </div>
         </Reveal>
@@ -125,13 +131,22 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenSupport }) => {
         <Reveal delay={120}>
           <div style={{ maxWidth: 820, marginTop: 28, display: 'grid', gap: 16, fontSize: 16, lineHeight: 1.65, color: 'rgba(255,255,255,0.86)' }}>
             <p style={{ margin: 0 }}>
-              Ghost Cheats — больше, чем просто софт. Это годы опыта, тысячи игроков по всему миру и одержимость деталями.
+              {t(
+                'Ghost Cheats — больше, чем просто софт. Это годы опыта, тысячи игроков по всему миру и одержимость деталями.',
+                'Ghost Cheats is more than just software. It is years of experience, thousands of players worldwide, and an obsession with detail.'
+              )}
             </p>
             <p style={{ margin: 0, color: 'var(--color-muted)' }}>
-              Безопасность у нас на первом месте: собственная защита и обфускация, а обновления выходят под каждый патч античитов — ты всегда на шаг впереди банов. И при этом ничего сложного: скачал, запустил и сразу в игре.
+              {t(
+                'Безопасность у нас на первом месте: собственная защита и обфускация, а обновления выходят под каждый патч античитов — ты всегда на шаг впереди банов. И при этом ничего сложного: скачал, запустил и сразу в игре.',
+                'Security comes first: custom protection and obfuscation, with updates released for every anti-cheat patch — keeping you one step ahead of bans. And zero hassle: download, launch, and jump straight into the game.'
+              )}
             </p>
             <p style={{ margin: 0, color: 'var(--color-muted)' }}>
-              Мы вкладываемся в каждую деталь — от чистого, продуманного интерфейса до круглосуточной поддержки, которая всегда поможет. Вместе с GHOST ты получаешь не просто чит, а уверенность в каждом запуске.
+              {t(
+                'Мы вкладываемся в каждую деталь — от чистого, продуманного интерфейса до круглосуточной поддержки, которая всегда поможет. Вместе с GHOST ты получаешь не просто чит, а уверенность в каждом запуске.',
+                'We invest in every detail — from a clean, thoughtful UI to 24/7 support that is always ready to help. With GHOST, you get more than a cheat — you get confidence in every launch.'
+              )}
             </p>
           </div>
         </Reveal>
@@ -144,7 +159,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenSupport }) => {
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginTop: 10, color: 'var(--color-muted)', fontSize: 15 }}>
               <ShoppingBag size={18} color="#98a6ff" />
-              <span>Количество продаж</span>
+              <span>{t('Количество продаж', 'Total sales')}</span>
             </div>
           </Reveal>
 
@@ -154,7 +169,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenSupport }) => {
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginTop: 10, color: 'var(--color-muted)', fontSize: 15 }}>
               <RotateCcw size={18} color="#98a6ff" />
-              <span>Возвратов за всё время</span>
+              <span>{t('Возвратов за всё время', 'All-time refund rate')}</span>
             </div>
           </Reveal>
 
@@ -164,7 +179,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenSupport }) => {
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginTop: 10, color: 'var(--color-muted)', fontSize: 15 }}>
               <Users size={18} color="#98a6ff" />
-              <span>Посетителей</span>
+              <span>{t('Посетителей', 'Monthly visitors')}</span>
             </div>
           </Reveal>
 
@@ -174,7 +189,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenSupport }) => {
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginTop: 10, color: 'var(--color-muted)', fontSize: 15 }}>
               <MessageSquareCheck size={18} color="#98a6ff" />
-              <span>Решённых вопросов</span>
+              <span>{t('Решённых вопросов', 'Resolved tickets')}</span>
             </div>
           </Reveal>
         </div>
@@ -184,18 +199,23 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenSupport }) => {
       <section id="products" className="ghost-container" style={{ marginTop: 140 }}>
         <div style={{ textAlign: 'center', maxWidth: 700, margin: '0 auto' }}>
           <MaskText as="h2" className="font-display" duration={700}>
-            <span style={{ fontSize: 'clamp(44px, 7vw, 112px)', lineHeight: 0.92 }}>НАШИ ПРОДУКТЫ</span>
+            <span style={{ fontSize: 'clamp(44px, 7vw, 112px)', lineHeight: 0.92 }}>
+              {t('НАШИ ПРОДУКТЫ', 'OUR PRODUCTS')}
+            </span>
           </MaskText>
           <Reveal delay={120}>
             <p style={{ color: 'var(--color-muted)', fontSize: 16, marginTop: 14 }}>
-              Наш арсенал для популярных игр — выбирай чит и доминируй незаметно для остальных.
+              {t(
+                'Наш арсенал для популярных игр — выбирай чит и доминируй незаметно для остальных.',
+                'Our arsenal for popular games — pick a cheat and dominate, unseen by the rest.'
+              )}
             </p>
           </Reveal>
         </div>
 
         {/* Capsule Tablist */}
         <div style={{ display: 'flex', justifyContent: 'center', marginTop: 34 }}>
-          <div className="game-tablist" role="tablist" aria-label="Фильтр по играм">
+          <div className="game-tablist" role="tablist" aria-label={t('Фильтр по играм', 'Filter by game')}>
             <button
               type="button"
               role="tab"
@@ -205,7 +225,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenSupport }) => {
               onClick={() => setSelectedGame('all')}
               style={{ paddingInline: 18, fontSize: 14, fontWeight: 700 }}
             >
-              Все продукты
+              {t('Все продукты', 'All products')}
             </button>
             {GAME_CATEGORIES.map((game) => (
               <button
@@ -289,11 +309,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenSupport }) => {
                           boxShadow: '0 0 10px currentColor',
                         }}
                       />
-                      <span>{product.statusLabel}</span>
+                      <span>{t(product.statusLabel, PRODUCT_EN[product.slug]?.statusLabel || product.statusLabel)}</span>
                     </div>
 
                     <span style={{ fontSize: 13, color: '#aeb8ff', fontWeight: 700 }}>
-                      от {getMinPrice(product)} ₽
+                      {t('от', 'from')} {getMinPrice(product)} ₽
                     </span>
                   </div>
 
@@ -311,12 +331,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenSupport }) => {
                           maxWidth: 420,
                         }}
                       >
-                        {product.shortDesc}
+                        {t(product.shortDesc, PRODUCT_EN[product.slug]?.shortDesc || product.shortDesc)}
                       </p>
                     </div>
 
                     <span className="pill-btn-primary product-card-cta" style={{ padding: '10px 18px', fontSize: 13, flexShrink: 0 }}>
-                      Перейти на товар <ArrowRight size={14} />
+                      {t('Перейти на товар', 'View product')} <ArrowRight size={14} />
                     </span>
                   </div>
                 </div>
@@ -333,11 +353,16 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenSupport }) => {
       <section id="socials" className="ghost-container" style={{ marginTop: 140 }}>
         <div style={{ maxWidth: 680 }}>
           <MaskText as="h2" className="font-display" duration={700}>
-            <span style={{ fontSize: 'clamp(44px, 6.5vw, 96px)', lineHeight: 0.92 }}>НАШИ СОЦ-СЕТИ</span>
+            <span style={{ fontSize: 'clamp(44px, 6.5vw, 96px)', lineHeight: 0.92 }}>
+              {t('НАШИ СОЦ-СЕТИ', 'OUR SOCIALS')}
+            </span>
           </MaskText>
           <Reveal delay={120}>
             <p style={{ color: 'var(--color-muted)', fontSize: 16, lineHeight: 1.55, marginTop: 14 }}>
-              Подписывайся на наши соцсети — там всегда что-то происходит. Мы постоянно запускаем розыгрыши, раздаём бонусы и устраиваем конкурсы с ценными призами. Залетай первым и забери свой чит бесплатно.
+              {t(
+                'Подписывайся на наши соцсети — там всегда что-то происходит. Мы постоянно запускаем розыгрыши, раздаём бонусы и устраиваем конкурсы с ценными призами. Залетай первым и забери свой чит бесплатно.',
+                'Follow our socials — there is always something going on. We constantly run giveaways, hand out bonuses, and host contests with valuable prizes. Jump in first and grab your cheat for free.'
+              )}
             </p>
           </Reveal>
         </div>
@@ -354,7 +379,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenSupport }) => {
               <Send size={56} color="#98a6ff" />
             </div>
             <span style={{ marginTop: 14, fontSize: 13, color: 'var(--color-muted)' }}>
-              @GhostsHere · −5% к покупке
+              {t('@GhostsHere · −5% к покупке', '@GhostsHere · −5% on first order')}
             </span>
           </a>
 
@@ -369,7 +394,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenSupport }) => {
               <MessageSquare size={56} color="#98a6ff" />
             </div>
             <span style={{ marginTop: 14, fontSize: 13, color: 'var(--color-muted)' }}>
-              Комьюнити, статусы и розыгрыши
+              {t('Комьюнити, статусы и розыгрыши', 'Community, live statuses & giveaways')}
             </span>
           </Link>
 
@@ -384,7 +409,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenSupport }) => {
               <PlaySquare size={56} color="#98a6ff" />
             </div>
             <span style={{ marginTop: 14, fontSize: 13, color: 'var(--color-muted)' }}>
-              Шоукейсы и медиа-партнёрство
+              {t('Шоукейсы и медиа-партнёрство', 'Showcases & media partnership')}
             </span>
           </Link>
         </div>

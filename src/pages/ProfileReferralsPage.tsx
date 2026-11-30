@@ -3,9 +3,11 @@ import { Copy, UserPlus } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { ProfileShell } from '../components/ProfileShell';
 import { useStore } from '../context/StoreContext';
+import { useT } from '../utils/i18n';
 
 export const ProfileReferralsPage: React.FC = () => {
   const { user, referrals, simulateReferralPurchase } = useStore();
+  const t = useT();
   const refCode = user ? `REF-${user.nickname.toUpperCase().slice(0, 6)}` : 'REF-GHOST';
   const refLink = `https://ghost.one/?ref=${refCode}`;
 
@@ -13,8 +15,11 @@ export const ProfileReferralsPage: React.FC = () => {
 
   return (
     <ProfileShell
-      title="РЕФЕРАЛЬНАЯ СИСТЕМА"
-      subtitle="Делись ссылкой: друг получает −5% на первый заказ, ты получаешь +5% на баланс (живёт 90 дней)."
+      title={t('РЕФЕРАЛЬНАЯ СИСТЕМА', 'REFERRAL SYSTEM')}
+      subtitle={t(
+        'Делись ссылкой: друг получает −5% на первый заказ, ты получаешь +5% на баланс (живёт 90 дней).',
+        'Share your link: your friend gets −5% on their first order, you earn +5% balance (valid for 90 days).'
+      )}
     >
       <div className="ghost-card" style={{ padding: 26 }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 16 }}>
